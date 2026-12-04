@@ -29,9 +29,22 @@ export function Gallery({
   images: readonly GalleryImage[];
   copy: Dictionary['gallery'];
 }) {
+  /** Position of the open photograph within the filtered set. */
   const [active, setActive] = useState<number | null>(null);
   const [filter, setFilter] = useState<Filter>('all');
   const [expanded, setExpanded] = useState(false);
+  const curatedOrder = [0, 1, 3, 2];
+  const ordered = [
+    ...curatedOrder,
+    ...images
+      .map((_, index) => index)
+      .filter((index) => !curatedOrder.includes(index)),
+  ].filter((index) => index < images.length);
+  const matching = ordered.filter(
+    (index) => filter === 'all' || category(images[index].src) === filter,
+  );
+  const preview = 6;
+  const visible = expanded ? matching : matching.slice(0, preview);
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
@@ -43,9 +56,9 @@ export function Gallery({
       setActive((index) =>
         index === null
           ? null
-          : (index + direction + images.length) % images.length,
+          : (index + direction + matching.length) % matching.length,
       ),
-    [images.length],
+    [matching.length],
   );
 
   useEffect(() => {
@@ -73,17 +86,7 @@ export function Gallery({
     };
   }, [isOpen, move]);
 
-  const curatedOrder = [0, 1, 3, 2];
-  const ordered = [
-    ...curatedOrder,
-    ...images
-      .map((_, index) => index)
-      .filter((index) => !curatedOrder.includes(index)),
-  ].filter((index) => index < images.length);
-  const matching = ordered.filter(
-    (index) => filter === 'all' || category(images[index].src) === filter,
-  );
-  const visible = expanded ? matching : matching.slice(0, 4);
+  const shown = active === null ? null : images[matching[active]];
 
   return (
     <>
@@ -118,18 +121,20 @@ export function Gallery({
             type="button"
             onClick={(event) => {
               opener.current = event.currentTarget;
-              setActive(index);
+              setActive(position);
             }}
-            aria-label={`${copy.openPhotograph} ${index + 1} ${copy.of} ${images.length}: ${images[index].alt}`}
+            aria-label={`${copy.openPhotograph} ${position + 1} ${copy.of} ${matching.length}: ${images[index].alt}`}
           >
             <PropertyImage
               {...images[index]}
               sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 42vw"
             />
-            <span className="gallery-photo-label">
-              {images[index].caption ||
-                copy.filters[category(images[index].src)]}
-            </span>
+            {(images[index].caption || filter === 'all') && (
+              <span className="gallery-photo-label">
+                {images[index].caption ||
+                  copy.filters[category(images[index].src)]}
+              </span>
+            )}
             <span className="gallery-expand" aria-hidden="true">
               <Expand size={18} />
             </span>
@@ -138,7 +143,7 @@ export function Gallery({
       </div>
       <div className="gallery-bottom">
         <p>{copy.bottomNote}</p>
-        {matching.length > 4 && (
+        {matching.length > preview && (
           <button
             className="text-link"
             type="button"
@@ -209,21 +214,21 @@ export function Gallery({
         >
           <ChevronLeft aria-hidden="true" />
         </button>
-        {active !== null && (
+        {active !== null && shown && (
           <figure className="lightbox-figure">
             <div className="lightbox-image-wrap">
               <PropertyImage
-                {...images[active]}
+                {...shown}
                 sizes="90vw"
                 className="lightbox-image"
                 priority
               />
             </div>
             <figcaption aria-live="polite">
-              <span>{images[active].alt}</span>
+              <span>{shown.alt}</span>
               <span className="lightbox-counter">
                 {String(active + 1).padStart(2, '0')} /{' '}
-                {String(images.length).padStart(2, '0')}
+                {String(matching.length).padStart(2, '0')}
               </span>
             </figcaption>
           </figure>

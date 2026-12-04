@@ -8,6 +8,8 @@ export const property = {
   location: {
     address: '',
     mapsUrl: 'https://maps.app.goo.gl/N1krcTrH2McjXhyw7',
+    latitude: 42.8010278,
+    longitude: 21.2371389,
     embedUrl:
       'https://www.google.com/maps?q=42.8010278,21.2371389&z=15&output=embed',
   },

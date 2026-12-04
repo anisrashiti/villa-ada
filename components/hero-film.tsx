@@ -5,7 +5,13 @@ import { useEffect, useRef, useState } from 'react';
 import { property } from '@/src/config/property';
 import type { Dictionary } from '@/src/i18n/dictionaries';
 
-export function HeroFilm({ copy }: { copy: Dictionary['editorial'] }) {
+export function HeroFilm({
+  copy,
+  caption,
+}: {
+  copy: Dictionary['editorial'];
+  caption: string;
+}) {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -18,8 +24,11 @@ export function HeroFilm({ copy }: { copy: Dictionary['editorial'] }) {
     ).connection;
     let visible = true;
     let manuallyPaused = false;
+    // The poster carries first paint; the film starts once the page has loaded.
+    let pageLoaded = document.readyState === 'complete';
     const sync = () => {
       if (
+        !pageLoaded ||
         motion.matches ||
         connection?.saveData ||
         document.hidden ||
@@ -46,8 +55,14 @@ export function HeroFilm({ copy }: { copy: Dictionary['editorial'] }) {
     observer.observe(node);
     motion.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
-    sync();
+    const onLoad = () => {
+      pageLoaded = true;
+      sync();
+    };
+    if (pageLoaded) sync();
+    else window.addEventListener('load', onLoad, { once: true });
     return () => {
+      window.removeEventListener('load', onLoad);
       observer.disconnect();
       motion.removeEventListener('change', sync);
       document.removeEventListener('visibilitychange', sync);
@@ -56,24 +71,27 @@ export function HeroFilm({ copy }: { copy: Dictionary['editorial'] }) {
     };
   }, []);
   return (
-    <div className="hero-film">
-      <video
-        ref={video}
-        poster={property.videoPoster}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="none"
-        aria-label={copy.film}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onError={() => {
-          setFailed(true);
-          setPlaying(false);
-        }}
-      />
-      <div className="film-shade" />
+    <figure className="hero-film">
+      <div className="hero-film-frame">
+        <video
+          ref={video}
+          poster={property.videoPoster}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-label={copy.film}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onError={() => {
+            setFailed(true);
+            setPlaying(false);
+          }}
+        />
+        <div className="film-shade" />
+      </div>
+      <figcaption>{caption}</figcaption>
       {!failed && (
         <button
           type="button"
@@ -98,6 +116,6 @@ export function HeroFilm({ copy }: { copy: Dictionary['editorial'] }) {
           )}
         </button>
       )}
-    </div>
+    </figure>
   );
 }

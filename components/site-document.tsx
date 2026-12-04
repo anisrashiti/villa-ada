@@ -11,14 +11,7 @@ export function SiteDocument({
       <head>
         <link
           rel="preload"
-          href="/fonts/cormorant-regular.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/cormorant-italic.woff2"
+          href="/fonts/bodoni-moda.woff2"
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
