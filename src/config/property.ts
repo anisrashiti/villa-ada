@@ -1,17 +1,22 @@
 export const property = {
   name: 'Villa Ada',
-  siteUrl: 'https://villa-ada-retreat.anisbaba.chatgpt.site',
+  siteUrl: 'https://www.villaada.info',
+  shareImage: '/og/villa-ada.jpg',
   logo: '/branding/villa-ada-logo.jpg',
   airbnbUrl: '',
   video: '/video/villa-ada-hero.mp4',
   videoPoster: '/video/villa-ada-poster.webp',
+  nightFilm: {
+    src: '/video/villa-ada-night.mp4',
+    poster: '/video/villa-ada-night-poster.webp',
+  },
   location: {
     address: '',
     mapsUrl: 'https://maps.app.goo.gl/N1krcTrH2McjXhyw7',
     latitude: 42.8010278,
     longitude: 21.2371389,
     embedUrl:
-      'https://www.google.com/maps?q=42.8010278,21.2371389&z=15&output=embed',
+      'https://www.google.com/maps?q=42.8010278,21.2371389&z=13&output=embed',
   },
   capacity: {
     guests: 10,
@@ -51,6 +56,15 @@ export const property = {
     '/images/kitchen-01.jpeg',
     '/images/bathroom-01.jpeg',
     '/images/entrance-01.jpeg',
+    '/images/living-room-03.jpeg',
+    '/images/kitchen-02.jpeg',
+    // Winter, cut from the December footage by scripts/prepare-winter-media.mjs.
+    '/images/winter-window-dusk.jpeg',
+    '/images/winter-hot-tub-steam.jpeg',
+    '/images/winter-sauna-glow.jpeg',
+    '/images/winter-pool-snow.jpeg',
+    '/images/winter-garden-snow.jpeg',
+    '/images/winter-lounge-snow.jpeg',
   ],
 } as const;
 

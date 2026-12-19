@@ -345,9 +345,9 @@ html.has-sky .site-footer {
 .button {
   gap: 0.6rem;
 }
+/* Hover softens the ink toward the hour; the label keeps its contrast in every phase. */
 .button:hover {
-  background: var(--accent);
-  color: var(--spruce);
+  background: color-mix(in srgb, var(--ink) 84%, var(--sky));
 }
 .button-large {
   min-height: 3.5rem;
@@ -968,110 +968,33 @@ html[data-phase='night'] .header-clock [data-for='night'] {
 .golden-still .photo-frame {
   aspect-ratio: 9 / 16;
 }
-.gallery-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem 2rem;
-  margin-bottom: 1.5rem;
-}
-.gallery-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-.gallery-filters button {
-  min-height: 2.75rem;
-  padding: 0.45rem 1.05rem;
-  border-radius: 999px;
-  border: 1px solid var(--hair);
-  font-size: 0.875rem;
-  font-weight: 600;
-  transition:
-    background-color 0.25s var(--ease),
-    color 0.25s var(--ease);
-}
-.gallery-filters button:hover {
-  border-color: var(--ink);
-}
-.gallery-filters button[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--sky);
-  border-color: var(--ink);
-}
-.gallery-total {
-  font: italic 400 1.05rem / 1 var(--serif);
-}
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-auto-rows: clamp(170px, 19vw, 290px);
-  gap: clamp(0.5rem, 1vw, 1rem);
+/* Every photograph in natural proportions, one continuous masonry: nothing to open or filter. */
+.gallery-masonry {
+  columns: 3;
+  column-gap: clamp(0.5rem, 1vw, 1rem);
 }
 .gallery-item {
-  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 0 clamp(0.5rem, 1vw, 1rem);
   padding: 0;
   overflow: hidden;
+  break-inside: avoid;
   background: color-mix(in srgb, var(--ink) 12%, var(--sky));
-  grid-column: span 4;
+  cursor: zoom-in;
 }
-.gallery-item-1 {
-  grid-column: span 7;
-  grid-row: span 2;
-}
-.gallery-item-2,
-.gallery-item-3 {
-  grid-column: span 5;
-}
-.gallery-item img {
+.gallery-image {
+  width: 100%;
+  height: auto;
   transition: transform 1.2s var(--ease);
 }
-.gallery-item:hover img {
+.gallery-item:hover .gallery-image {
   transform: scale(1.035);
 }
-.gallery-photo-label {
-  position: absolute;
-  left: 0.75rem;
-  bottom: 0.75rem;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  background: var(--sky);
-  color: var(--ink);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  text-align: left;
-}
-.gallery-expand {
-  position: absolute;
-  right: 0.75rem;
-  top: 0.75rem;
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 999px;
-  background: var(--sky);
-  color: var(--ink);
-  opacity: 0;
-  transition: opacity 0.25s var(--ease);
-}
-.gallery-item:hover .gallery-expand,
-.gallery-item:focus-visible .gallery-expand {
-  opacity: 1;
-}
-.gallery-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-.gallery-bottom p {
+.gallery-close {
+  margin-top: clamp(2rem, 4vw, 3rem);
   font: italic 400 var(--step-1) / 1.3 var(--serif);
 }
-
 .lightbox {
   width: 100%;
   max-width: none;
@@ -1174,69 +1097,30 @@ html[data-phase='night'] .header-clock [data-for='night'] {
   font: italic 400 var(--step-1) / 1.3 var(--serif);
   color: var(--ink);
 }
-.evening-strip {
-  --strip-inset: max(var(--gutter), (100% - var(--shell)) / 2);
-  display: flex;
-  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+/* Three fixed photographs stepping down into the evening: nothing to swipe. */
+.evening-photos {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2vw, 2rem);
   margin-top: clamp(3rem, 6vw, 5rem);
-  padding-inline: var(--strip-inset);
-  padding-bottom: 1.25rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--strip-inset);
-  scrollbar-width: thin;
-  scrollbar-color: var(--hair) transparent;
 }
-.evening-strip li {
-  flex: 0 0 clamp(260px, 29vw, 420px);
-  scroll-snap-align: start;
+.evening-photo-1 {
+  grid-column: 1 / 6;
 }
-.evening-strip li:nth-child(odd) .photo-frame {
+.evening-photo-1 .photo-frame {
   aspect-ratio: 4 / 5;
 }
-.evening-strip li:nth-child(even) {
-  padding-top: clamp(2rem, 5vw, 4.5rem);
+.evening-photo-2 {
+  grid-column: 6 / 10;
+  margin-top: clamp(3rem, 8vw, 7rem);
 }
-.evening-strip li:nth-child(even) .photo-frame {
-  aspect-ratio: 1;
+.evening-photo-3 {
+  grid-column: 10 / 13;
+  margin-top: clamp(6rem, 16vw, 14rem);
 }
-.evening-controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 0.75rem;
-}
-.evening-hint {
-  font-size: var(--step--1);
-  color: var(--soft);
-}
-.evening-buttons {
-  display: none;
-  gap: 0.5rem;
-  margin-left: auto;
-}
-.evening-buttons button {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 999px;
-  border: 1px solid var(--hair);
-  transition:
-    background-color 0.25s var(--ease),
-    color 0.25s var(--ease);
-}
-.evening-buttons button:hover {
-  background: var(--ink);
-  color: var(--sky);
-}
-@media (pointer: fine) {
-  .evening-hint {
-    display: none;
-  }
-  .evening-buttons {
-    display: flex;
-  }
+.evening-photo-2 .photo-frame,
+.evening-photo-3 .photo-frame {
+  aspect-ratio: 3 / 4;
 }
 
 /* ---------- 23:00 Night: find us ---------- */
@@ -1252,8 +1136,21 @@ html[data-phase='night'] .header-clock [data-for='night'] {
 .night-head {
   grid-column: 1 / -1;
 }
+/* The night film answers the opening one from the other end of the day. */
+.night-film {
+  grid-column: 1 / 6;
+  grid-row: 2 / 4;
+}
+.night-film .photo-frame {
+  aspect-ratio: 4 / 5;
+}
+.night-film .film-toggle {
+  right: 0.75rem;
+  bottom: 0.75rem;
+}
 .night-route {
-  grid-column: 1 / 7;
+  grid-column: 7 / 13;
+  grid-row: 2;
   display: grid;
   gap: 1.5rem;
   align-content: start;
@@ -1296,45 +1193,15 @@ html[data-phase='night'] .header-clock [data-for='night'] {
 .destination-map {
   border: 1px solid var(--hair);
 }
-.location-card {
-  display: grid;
-  justify-items: start;
-  gap: 0.6rem;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  background: color-mix(in srgb, var(--ink) 4%, var(--sky));
-}
-.location-card-pin {
-  color: var(--accent);
-}
-.location-card-coords {
-  font: 400 var(--step-2) / 1.1 var(--serif);
-  font-variant-numeric: lining-nums;
-}
-.location-card-place {
-  color: var(--soft);
-  font-size: 0.9375rem;
-}
-.location-card-button {
-  margin-top: 0.6rem;
-  min-height: 2.75rem;
-  padding: 0.55rem 1.2rem;
-  border: 1px solid var(--hair);
-  border-radius: 999px;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-.location-card-button:hover {
-  background: var(--ink);
-  color: var(--sky);
-}
-.destination-map.is-live iframe {
+.destination-map iframe {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   border: 0;
 }
 .night-contact {
-  grid-column: 8 / 13;
+  grid-column: 7 / 13;
+  grid-row: 3;
   display: grid;
   gap: 1.25rem;
   align-content: start;
@@ -1624,10 +1491,24 @@ html[data-phase='night'] .header-clock [data-for='night'] {
   .hero-film figcaption {
     display: none;
   }
-  .film-toggle {
+  /* The film carries a "#VILLA ADA" mark just above its centre. Anchoring the
+     frame to the bottom and enlarging it lifts that mark clear of the title. */
+  .hero-film video,
+  .hero-film-frame {
+    object-position: 50% 100%;
+    background-position: 50% 100%;
+  }
+  .hero-film video {
+    transform-origin: 50% 100%;
+    transform: scale(var(--film-lift, 1.32));
+  }
+  .hero .film-toggle {
     top: 5.25rem;
     bottom: auto;
     right: var(--gutter);
+  }
+  .night-film {
+    width: 78%;
   }
   .hero-word,
   .hero-intro,
@@ -1725,15 +1606,19 @@ html[data-phase='night'] .header-clock [data-for='night'] {
   .midday-pool img {
     height: clamp(320px, 62svh, 560px);
   }
-  .gallery-filters {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
-    scrollbar-width: none;
+  .gallery-masonry {
+    columns: 2;
   }
-  .gallery-filters button {
-    flex: none;
+  .evening-photos {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 1.5rem;
+  }
+  .chapter .evening-photos > * {
+    grid-column: auto;
+    margin-top: 0;
+  }
+  .chapter .evening-photos > .evening-photo-1 {
+    grid-column: 1 / -1;
   }
   .midday-grid {
     row-gap: 2.5rem;
@@ -1756,21 +1641,12 @@ html[data-phase='night'] .header-clock [data-for='night'] {
     justify-self: end;
     margin-top: -5rem !important;
   }
-  .gallery-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: clamp(150px, 42vw, 280px);
-  }
-  .gallery-item,
-  .gallery-item-2,
-  .gallery-item-3 {
-    grid-column: span 1;
-  }
-  .gallery-item-1 {
-    grid-column: span 2;
-    grid-row: span 2;
-  }
-  .gallery-item-6 {
-    grid-column: span 2;
+}
+
+/* Wider than the film: the frame already crops top and bottom, anchoring is enough. */
+@media (max-width: 899px) and (min-aspect-ratio: 5/8) {
+  .hero-film video {
+    --film-lift: 1;
   }
 }
 
@@ -1794,6 +1670,58 @@ html[data-phase='night'] .header-clock [data-for='night'] {
     top: 0.7rem;
   }
   .footer-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 404 ---------- */
+.not-found {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  min-height: 100svh;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--gutter);
+  box-sizing: border-box;
+}
+.not-found-mark {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+.not-found-code {
+  grid-column: 1 / -1;
+  align-self: center;
+  font: italic 400 clamp(6rem, 22vw, 18rem) / 0.8 var(--serif);
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+.not-found-copy {
+  display: grid;
+  justify-items: start;
+  align-content: end;
+  gap: 1rem;
+  max-width: 34ch;
+}
+.not-found-copy h1,
+.not-found-copy h2 {
+  font: 400 var(--step-3) / 1.05 var(--serif);
+  letter-spacing: -0.02em;
+}
+.not-found-copy p {
+  color: var(--soft);
+}
+.not-found-copy .button {
+  margin-top: 0.5rem;
+}
+.not-found-copy-en {
+  padding-top: 0.25rem;
+}
+@media (max-width: 640px) {
+  .not-found {
     grid-template-columns: 1fr;
   }
 }

@@ -4,9 +4,8 @@ import { BookingCta } from '@/components/booking-cta';
 import { DaySky } from '@/components/day-sky';
 import { Gallery } from '@/components/gallery';
 import { HeroFilm } from '@/components/hero-film';
-import { LocationMap } from '@/components/location-map';
+import { NightFilm } from '@/components/night-film';
 import { PropertyImage } from '@/components/property-image';
-import { InteriorStrip } from '@/components/interior-strip';
 import { SiteHeader } from '@/components/site-header';
 import {
   chapterTargets,
@@ -34,8 +33,8 @@ const activeSocialLinks = socialPlatforms.flatMap(
   },
 );
 
-/** Gallery indexes of the interior photographs shown in the evening chapter. */
-const interiorStrip = [8, 11, 10, 9, 12, 13] as const;
+/** Gallery indexes of the evening chapter: the window at dusk, the fireside room, the kitchen. */
+const eveningPhotos = [16, 14, 15] as const;
 
 function SocialLinks({
   label,
@@ -122,7 +121,6 @@ export function VillaPage({ locale }: { locale: Locale }) {
   const gallery = property.gallery.map((src, index) => ({
     src,
     alt: copy.images.gallery[index],
-    caption: e.moments[index],
   }));
   const phaseOf = (id: string) =>
     chapterTargets.find((chapter) => chapter.id === id)?.phase;
@@ -134,11 +132,22 @@ export function VillaPage({ locale }: { locale: Locale }) {
     url: new URL(localePaths[locale], property.siteUrl).href,
     description: copy.metadata.description,
     inLanguage: locale,
-    image: new URL('/images/optimized/hero-pool-01-1600.webp', property.siteUrl)
-      .href,
+    image: [
+      new URL(property.shareImage, property.siteUrl).href,
+      new URL('/images/optimized/hero-pool-01-1600.webp', property.siteUrl)
+        .href,
+    ],
+    logo: new URL(property.logo, property.siteUrl).href,
     numberOfRooms: property.capacity.bedrooms,
     telephone: property.contact.phone,
     hasMap: property.location.mapsUrl,
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: property.location.latitude,
+      longitude: property.location.longitude,
+    },
+    address: { '@type': 'PostalAddress', addressCountry: 'XK' },
+    sameAs: Object.values(socialLinks).filter(Boolean),
     amenityFeature: copy.amenities.groups.flatMap((group) =>
       group.items.map((name) => ({
         '@type': 'LocationFeatureSpecification',
@@ -433,16 +442,19 @@ export function VillaPage({ locale }: { locale: Locale }) {
               </ul>
             </div>
           </div>
-          <InteriorStrip
-            label={copy.accessibility.interiorStrip}
-            hint={copy.villa.swipe}
-            previous={copy.gallery.previous}
-            next={copy.gallery.next}
-            photos={interiorStrip.map((index) => ({
-              src: property.gallery[index],
-              caption: copy.images.gallery[index],
-            }))}
-          />
+          <div className="shell evening-photos">
+            {eveningPhotos.map((index, order) => (
+              <Photo
+                key={index}
+                className={`evening-photo-${order + 1}`}
+                src={property.gallery[index]}
+                // The caption names the room, so the image itself stays silent.
+                alt=""
+                caption={copy.images.gallery[index]}
+                sizes="(max-width: 899px) 92vw, 34vw"
+              />
+            ))}
+          </div>
         </section>
 
         {/* 23:00 — find us, get in touch */}
@@ -461,6 +473,12 @@ export function VillaPage({ locale }: { locale: Locale }) {
                 turn={e.finalEmphasis}
               />
             </header>
+            <NightFilm
+              label={copy.day.nightFilm}
+              caption={copy.day.nightFilmCaption}
+              pause={e.pause}
+              play={e.play}
+            />
             <div className="night-route">
               <p className="route">
                 <span className="sr-only">{copy.location.routeAria}</span>
@@ -473,7 +491,15 @@ export function VillaPage({ locale }: { locale: Locale }) {
               {property.location.address && (
                 <p className="night-address">{property.location.address}</p>
               )}
-              <LocationMap copy={copy.location} />
+              <div className="destination-map">
+                <iframe
+                  src={property.location.embedUrl}
+                  title={copy.location.mapTitle}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
               <a
                 className="text-link"
                 href={property.location.mapsUrl}

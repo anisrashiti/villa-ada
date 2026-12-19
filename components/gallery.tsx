@@ -1,22 +1,18 @@
 'use client';
 
-import {
-  ArrowDown,
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-  Expand,
-  X,
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Dictionary } from '@/src/i18n/dictionaries';
 import { PropertyImage } from './property-image';
 
-type GalleryImage = { src: string; alt: string; caption?: string };
-const filters = ['all', 'wellness', 'outdoors', 'interiors'] as const;
-type Filter = (typeof filters)[number];
+type GalleryImage = { src: string; alt: string };
 
-function category(src: string): Exclude<Filter, 'all'> {
+/** Every photograph is on the page, kept together by space in this order; nothing hides behind a control. */
+const groups = ['wellness', 'outdoors', 'interiors', 'winter'] as const;
+type Group = (typeof groups)[number];
+
+function groupOf(src: string): Group {
+  if (src.includes('winter-')) return 'winter';
   if (src.includes('outdoor-')) return 'outdoors';
   if (/pool|hot-tub|sauna/.test(src)) return 'wellness';
   return 'interiors';
@@ -29,36 +25,28 @@ export function Gallery({
   images: readonly GalleryImage[];
   copy: Dictionary['gallery'];
 }) {
-  /** Position of the open photograph within the filtered set. */
-  const [active, setActive] = useState<number | null>(null);
-  const [filter, setFilter] = useState<Filter>('all');
-  const [expanded, setExpanded] = useState(false);
-  const curatedOrder = [0, 1, 3, 2];
-  const ordered = [
-    ...curatedOrder,
-    ...images
-      .map((_, index) => index)
-      .filter((index) => !curatedOrder.includes(index)),
-  ].filter((index) => index < images.length);
-  const matching = ordered.filter(
-    (index) => filter === 'all' || category(images[index].src) === filter,
+  /** Page order, which the lightbox steps through. */
+  const order = groups.flatMap((group) =>
+    images.flatMap((image, index) =>
+      groupOf(image.src) === group ? [index] : [],
+    ),
   );
-  const preview = 6;
-  const visible = expanded ? matching : matching.slice(0, preview);
+
+  /** Position in `order` of the open photograph. */
+  const [active, setActive] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const isOpen = active !== null;
+  const total = order.length;
   const close = useCallback(() => setActive(null), []);
   const move = useCallback(
     (direction: number) =>
       setActive((index) =>
-        index === null
-          ? null
-          : (index + direction + matching.length) % matching.length,
+        index === null ? null : (index + direction + total) % total,
       ),
-    [matching.length],
+    [total],
   );
 
   useEffect(() => {
@@ -86,88 +74,44 @@ export function Gallery({
     };
   }, [isOpen, move]);
 
-  const shown = active === null ? null : images[matching[active]];
+  // Warm the neighbouring photographs so stepping through never shows an empty frame.
+  useEffect(() => {
+    if (active === null || total < 2) return;
+    for (const step of [1, -1]) {
+      const base = images[order[(active + step + total) % total]].src
+        .replace('/images/', '/images/optimized/')
+        .replace('.jpeg', '');
+      const preload = new Image();
+      preload.sizes = '90vw';
+      preload.srcset = `${base}-480.webp 480w, ${base}-960.webp 960w, ${base}-1600.webp 1600w`;
+    }
+  }, [active, images, order, total]);
+
+  const shown = active === null ? null : images[order[active]];
 
   return (
     <>
-      <div className="gallery-toolbar">
-        <fieldset className="gallery-filters" aria-label={copy.filterAria}>
-          {filters.map((item) => (
-            <button
-              type="button"
-              key={item}
-              aria-pressed={filter === item}
-              onClick={() => {
-                setFilter(item);
-                setExpanded(false);
-              }}
-            >
-              {copy.filters[item]}
-            </button>
-          ))}
-        </fieldset>
-        <span className="gallery-total" aria-live="polite">
-          {String(matching.length).padStart(2, '0')} {copy.photographs}
-        </span>
-      </div>
-      <div
-        id="gallery-photos"
-        className={`gallery-grid ${expanded ? 'is-expanded' : ''}`}
-      >
-        {visible.map((index, position) => (
+      <div className="gallery-masonry">
+        {order.map((index, position) => (
           <button
-            className={`gallery-item gallery-item-${(position % 6) + 1}`}
+            className="gallery-item"
             key={images[index].src}
             type="button"
             onClick={(event) => {
               opener.current = event.currentTarget;
               setActive(position);
             }}
-            aria-label={`${copy.openPhotograph} ${position + 1} ${copy.of} ${matching.length}: ${images[index].alt}`}
+            aria-label={`${copy.openPhotograph} ${position + 1} ${copy.of} ${total}: ${images[index].alt}`}
           >
             <PropertyImage
               {...images[index]}
-              sizes="(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 42vw"
+              className="gallery-image"
+              sizes="(max-width: 899px) 46vw, 30vw"
             />
-            {(images[index].caption || filter === 'all') && (
-              <span className="gallery-photo-label">
-                {images[index].caption ||
-                  copy.filters[category(images[index].src)]}
-              </span>
-            )}
-            <span className="gallery-expand" aria-hidden="true">
-              <Expand size={18} />
-            </span>
           </button>
         ))}
       </div>
-      <div className="gallery-bottom">
-        <p>{copy.bottomNote}</p>
-        {matching.length > preview && (
-          <button
-            className="text-link"
-            type="button"
-            aria-expanded={expanded}
-            aria-controls="gallery-photos"
-            onClick={() => {
-              setExpanded((value) => !value);
-              if (expanded)
-                document
-                  .querySelector('#gallery')
-                  ?.scrollIntoView({ behavior: 'instant' });
-            }}
-          >
-            {expanded
-              ? copy.showFewer
-              : `${copy.viewAll} ${matching.length} ${copy.photographs}`}
-            {expanded ? (
-              <ArrowUpRight size={18} aria-hidden="true" />
-            ) : (
-              <ArrowDown size={18} aria-hidden="true" />
-            )}
-          </button>
-        )}
-      </div>
+      <p className="gallery-close">{copy.bottomNote}</p>
       <dialog
         ref={dialog}
         className="lightbox"
@@ -228,7 +172,7 @@ export function Gallery({
               <span>{shown.alt}</span>
               <span className="lightbox-counter">
                 {String(active + 1).padStart(2, '0')} /{' '}
-                {String(matching.length).padStart(2, '0')}
+                {String(total).padStart(2, '0')}
               </span>
             </figcaption>
           </figure>
