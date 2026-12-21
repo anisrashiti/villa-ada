@@ -8,9 +8,10 @@ await mkdir(`${directory}/optimized`, { recursive: true });
 let originalBytes = 0;
 let optimizedBytes = 0;
 const sizes = {};
-for (const file of (await readdir(directory))
+const files = (await readdir(directory))
   .filter((name) => name.endsWith('.jpeg'))
-  .sort()) {
+  .sort();
+for (const file of files) {
   originalBytes += (await stat(`${directory}/${file}`)).size;
   const {
     width,
@@ -19,7 +20,7 @@ for (const file of (await readdir(directory))
   } = await sharp(`${directory}/${file}`).metadata();
   sizes[`/images/${file}`] =
     orientation >= 5 ? [height, width] : [width, height];
-  for (const target of [480, 960, 1600]) {
+  for (const target of [480, 960, 1200, 1600]) {
     const output = `${directory}/optimized/${file.replace('.jpeg', '')}-${target}.webp`;
     const result = await sharp(`${directory}/${file}`)
       .rotate()

@@ -23,7 +23,7 @@ export function PropertyImage({
   return (
     <img
       src={`${base}-1600.webp`}
-      srcSet={`${base}-480.webp 480w, ${base}-960.webp 960w, ${base}-1600.webp 1600w`}
+      srcSet={`${base}-480.webp 480w, ${base}-960.webp 960w, ${base}-1200.webp 1200w, ${base}-1600.webp 1600w`}
       sizes={sizes}
       width={width}
       height={height}

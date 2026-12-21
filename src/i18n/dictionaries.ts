@@ -17,7 +17,7 @@ const en = {
     stayLead: 'Your people.',
     stayEmphasis: 'Your own place.',
     stayIntro:
-      'A whole villa to share. A private pool, sauna, jacuzzi and garden to make the days your own.',
+      'A whole villa to share. A private pool, hot tub, sauna and garden to make the days your own.',
     stats: ['Guests', 'Bedrooms', 'Beds', 'Bathroom'],
     details: 'All amenities',
     experienceLead: 'Days outside.',

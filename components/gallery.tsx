@@ -83,7 +83,7 @@ export function Gallery({
         .replace('.jpeg', '');
       const preload = new Image();
       preload.sizes = '90vw';
-      preload.srcset = `${base}-480.webp 480w, ${base}-960.webp 960w, ${base}-1600.webp 1600w`;
+      preload.srcset = `${base}-480.webp 480w, ${base}-960.webp 960w, ${base}-1200.webp 1200w, ${base}-1600.webp 1600w`;
     }
   }, [active, images, order, total]);
 
