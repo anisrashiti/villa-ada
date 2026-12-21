@@ -43,6 +43,20 @@ export const property = {
     grill: '/images/outdoor-grill-01.jpeg',
     living: '/images/living-room-01.jpeg',
   },
+  /** The edited selection on the page, in rows. Each must also be in the full set below. */
+  album: [
+    ['/images/exterior-pool-01.jpeg', '/images/outdoor-poolside-01.jpeg'],
+    [
+      '/images/bathroom-01.jpeg',
+      '/images/living-room-01.jpeg',
+      '/images/kitchen-02.jpeg',
+    ],
+    [
+      '/images/bedroom-02.jpeg',
+      '/images/hot-tub-01.jpeg',
+      '/images/winter-pool-snow.jpeg',
+    ],
+  ],
   gallery: [
     '/images/hero-pool-01.jpeg',
     '/images/hot-tub-01.jpeg',

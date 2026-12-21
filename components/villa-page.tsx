@@ -36,9 +36,6 @@ const activeSocialLinks = socialPlatforms.flatMap(
   },
 );
 
-/** Gallery indexes of the evening chapter: the window at dusk, the fireside room, the kitchen. */
-const eveningPhotos = [16, 14, 15] as const;
-
 function SocialLinks({
   label,
   opensNewTab,
@@ -270,36 +267,29 @@ export function VillaPage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* 21:00 — inside, by the fire */}
+        {/* 21:00: up close to the fire, then the room around it. */}
         <section
           id="inside"
           className="chapter chapter-evening"
           data-phase={phaseOf('inside')}
           aria-labelledby="inside-title"
         >
-          <div className="shell evening-head">
+          <div className="shell evening-grid">
+            <PropertyImage
+              src="/images/day-evening-fire.jpeg"
+              alt={copy.day.fireAlt}
+              className="evening-fire"
+              sizes="(max-width: 899px) 100vw, 50vw"
+            />
             <ChapterHead copy={copy} index={4} id="inside-title" />
-            <div className="evening-copy">
-              <p>{copy.villa.description}</p>
-              <ul className="evening-features">
-                {copy.villa.features.map((feature) => (
-                  <li key={feature}>{feature}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <div className="shell evening-photos">
-            {eveningPhotos.map((index, order) => (
-              <Photo
-                key={index}
-                className={`evening-photo-${order + 1}`}
-                src={property.gallery[index]}
-                // The caption names the room, so the image itself stays silent.
-                alt=""
-                caption={copy.images.gallery[index]}
-                sizes="(max-width: 899px) 92vw, 34vw"
-              />
-            ))}
+            <p className="evening-copy">{copy.villa.description}</p>
+            <Photo
+              className="evening-living"
+              src="/images/day-evening-living.jpeg"
+              alt={copy.day.livingAlt}
+              caption={copy.day.livingCaption}
+              sizes="(max-width: 899px) 92vw, 34vw"
+            />
           </div>
         </section>
 
@@ -314,7 +304,11 @@ export function VillaPage({ locale }: { locale: Locale }) {
             <h2 id="gallery-title" className="chapter-title">
               {copy.gallery.label}
             </h2>
-            <Gallery images={gallery} copy={copy.gallery} />
+            <Gallery
+              images={gallery}
+              album={property.album}
+              copy={copy.gallery}
+            />
           </div>
         </section>
 

@@ -166,6 +166,14 @@ const en = {
     label: 'The photographs',
     heading: { lead: 'Picture', emphasis: 'yourself here.' },
     intro: ['From the pool to the fireside.', 'Explore every space.'],
+    seeAll: 'See all {count} photographs',
+    winterTaken: 'December',
+    groups: {
+      wellness: 'Pool and wellness',
+      outdoors: 'Outside',
+      interiors: 'Inside',
+      winter: 'In winter',
+    },
     openPhotograph: 'Open photograph',
     of: 'of',
     bottomNote: 'Every corner, a little more yours.',
@@ -323,6 +331,11 @@ const en = {
     poolAlt:
       'The pool at midday with the garden steps, the hammock and the house behind the spruces',
     loungeAlt: 'Covered lounge in the shade, the living room behind the glass',
+    fireAlt:
+      'Fire burning in the stone fireplace, with split logs stacked beneath',
+    livingAlt:
+      'The living room after dark, with the lights on and snow outside the windows',
+    livingCaption: 'December, with the holiday decorations up.',
     grillAlt: 'Brick grill with a worktop and sink under a timber roof',
     nightFilm: 'A winter night at Villa Ada',
     nightFilmCaption: 'The pool on a snowy night.',
@@ -605,6 +618,14 @@ const sq: Dictionary = {
     label: 'Fotografitë',
     heading: { lead: 'Përfytyrojeni', emphasis: 'veten këtu.' },
     intro: ['Nga pishina deri pranë oxhakut.', 'Eksploroni çdo hapësirë.'],
+    seeAll: 'Shikoni të gjitha {count} fotografitë',
+    winterTaken: 'Dhjetor',
+    groups: {
+      wellness: 'Pishina dhe relaksi',
+      outdoors: 'Jashtë',
+      interiors: 'Brenda',
+      winter: 'Në dimër',
+    },
     openPhotograph: 'Hap fotografinë',
     of: 'nga',
     bottomNote: 'Çdo kënd, pak më shumë i juaji.',
@@ -763,6 +784,9 @@ const sq: Dictionary = {
     poolAlt:
       'Pishina në mesditë, me shkallët e kopshtit, hamakun dhe shtëpinë pas bredhave',
     loungeAlt: 'Salloni i mbuluar në hije, me sallonin e brendshëm pas xhamit',
+    fireAlt: 'Zjarr në oxhakun prej guri, me dru të prera të vendosura poshtë',
+    livingAlt: 'Salloni në mbrëmje, me dritat ndezur dhe borë jashtë dritareve',
+    livingCaption: 'Në dhjetor, me zbukurimet e festave.',
     grillAlt: 'Skarë me tulla, me tavolinë pune dhe lavaman nën strehë druri',
     nightFilm: 'Një natë dimri në Villa Ada',
     nightFilmCaption: 'Pishina në një natë me borë.',
