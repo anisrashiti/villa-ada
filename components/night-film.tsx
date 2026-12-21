@@ -18,7 +18,7 @@ export function NightFilm({
   play: Dictionary['editorial']['play'];
 }) {
   const { video, playing, failed, toggle, events } = useAmbientVideo(
-    property.nightFilm.src,
+    property.nightFilm,
   );
   return (
     <figure className="photo night-film">

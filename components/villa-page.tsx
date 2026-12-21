@@ -172,36 +172,14 @@ export function VillaPage({ locale }: { locale: Locale }) {
       <SiteHeader locale={locale} copy={copy} />
       <DaySky copy={copy.day} topics={chapterTopics(copy)} />
       <main id="main-content" tabIndex={-1}>
-        {/* Prologue: the film stands between the two words of the name. */}
+        {/* Prologue: the film, the name as one unit, one line and one action. */}
         <section className="hero" aria-labelledby="hero-title">
-          <h1 id="hero-title" className="sr-only">
-            Villa Ada
-          </h1>
-          <span className="hero-word hero-word-villa" aria-hidden="true">
-            Villa
-          </span>
-          <HeroFilm copy={e} caption={copy.day.filmCaption} />
-          <span className="hero-word hero-word-ada" aria-hidden="true">
-            Ada
-          </span>
-          <div className="hero-intro">
-            <p className="hero-lede">
-              {e.escape} {e.near}
-            </p>
-            <div className="hero-actions">
-              <StayRequestLink />
-              <a className="button-quiet" href="#the-villa">
-                {e.explore}
-              </a>
-            </div>
+          <HeroFilm copy={e} alt={copy.day.filmCaption} />
+          <div className="hero-copy">
+            <h1 id="hero-title">Villa Ada</h1>
+            <p>{copy.hero.line}</p>
+            <StayRequestLink className="button button-large" />
           </div>
-          <ul className="hero-facts">
-            <li>{e.distance}</li>
-            <li>{copy.hero.capacity}</li>
-            {copy.hero.highlights.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
         </section>
 
         {/* 08:00 — the stay */}
@@ -404,15 +382,10 @@ export function VillaPage({ locale }: { locale: Locale }) {
               <p className="lede">{copy.gallery.intro.join(' ')}</p>
               <figure className="photo golden-still">
                 <div className="photo-frame">
-                  {/* oxlint-disable-next-line next/no-img-element -- the film poster is already a sized WebP */}
-                  <img
-                    className="cover-image"
-                    src={property.videoPoster}
+                  <PropertyImage
+                    src="/images/film-still.jpeg"
                     alt={copy.day.filmCaption}
-                    width={720}
-                    height={1280}
-                    loading="lazy"
-                    decoding="async"
+                    sizes="25vw"
                   />
                 </div>
               </figure>

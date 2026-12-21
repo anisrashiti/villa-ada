@@ -8,9 +8,17 @@ import { useEffect, useRef, useState } from 'react';
  * the frame until then; `src` is attached only when playback starts, so a
  * visitor who never plays it never downloads it.
  */
-export function useAmbientVideo(src: string) {
+export function useAmbientVideo({
+  src,
+  wideSrc = src,
+}: {
+  src: string;
+  /** Sharper file for screens where the film is shown large. */
+  wideSrc?: string;
+}) {
   const video = useRef<HTMLVideoElement>(null);
   const manuallyPaused = useRef(false);
+  const attachSource = useRef(() => {});
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -21,6 +29,12 @@ export function useAmbientVideo(src: string) {
     const connection = (
       navigator as Navigator & { connection?: { saveData?: boolean } }
     ).connection;
+    const attach = () => {
+      node.src ||= window.matchMedia('(min-width: 900px)').matches
+        ? wideSrc
+        : src;
+    };
+    attachSource.current = attach;
     let visible = false;
     let pageLoaded = document.readyState === 'complete';
     const sync = () => {
@@ -34,7 +48,7 @@ export function useAmbientVideo(src: string) {
       )
         node.pause();
       else {
-        node.src ||= src;
+        attach();
         void node.play().catch(() => setPlaying(false));
       }
     };
@@ -60,7 +74,7 @@ export function useAmbientVideo(src: string) {
       document.removeEventListener('visibilitychange', sync);
       node.pause();
     };
-  }, [src]);
+  }, [src, wideSrc]);
 
   const toggle = () => {
     const node = video.current;
@@ -68,7 +82,7 @@ export function useAmbientVideo(src: string) {
     manuallyPaused.current = playing;
     if (playing) node.pause();
     else {
-      node.src ||= src;
+      attachSource.current();
       void node.play().catch(() => setPlaying(false));
     }
   };

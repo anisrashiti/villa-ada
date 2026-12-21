@@ -4,8 +4,10 @@ export const property = {
   shareImage: '/og/villa-ada.jpg',
   logo: '/branding/villa-ada-logo.jpg',
   airbnbUrl: '',
-  video: '/video/villa-ada-hero.mp4',
-  videoPoster: '/video/villa-ada-poster.webp',
+  film: {
+    src: '/video/villa-ada-hero-720.mp4',
+    wideSrc: '/video/villa-ada-hero-1080.mp4',
+  },
   nightFilm: {
     src: '/video/villa-ada-night.mp4',
     poster: '/video/villa-ada-night-poster.webp',

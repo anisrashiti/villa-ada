@@ -3,35 +3,37 @@
 import { Pause, Play } from 'lucide-react';
 import { property } from '@/src/config/property';
 import type { Dictionary } from '@/src/i18n/dictionaries';
+import { PropertyImage } from './property-image';
 import { useAmbientVideo } from './use-ambient-video';
 
 export function HeroFilm({
   copy,
-  caption,
+  alt,
 }: {
   copy: Dictionary['editorial'];
-  caption: string;
+  alt: string;
 }) {
   const { video, playing, failed, toggle, events } = useAmbientVideo(
-    property.video,
+    property.film,
   );
   return (
-    <figure className="hero-film">
-      <div className="hero-film-frame">
-        <video
-          ref={video}
-          poster={property.videoPoster}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-label={copy.film}
-          {...events}
-        />
-        <div className="film-shade" />
-      </div>
-      <figcaption>{caption}</figcaption>
+    <div className="hero-film">
+      {/* The film's own first frame: it paints first and stays if the film cannot play. */}
+      <PropertyImage
+        src="/images/film-still.jpeg"
+        alt={alt}
+        sizes="(max-width: 899px) 100vw, 54vw"
+        priority
+      />
+      <video
+        ref={video}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-label={copy.film}
+        {...events}
+      />
       {!failed && (
         <button
           type="button"
@@ -46,6 +48,6 @@ export function HeroFilm({
           )}
         </button>
       )}
-    </figure>
+    </div>
   );
 }

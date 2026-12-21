@@ -68,6 +68,7 @@ const en = {
     social: 'Social media',
   },
   hero: {
+    line: 'Pool, hot tub and sauna for up to 10 people, about 25 minutes from Prishtina.',
     kicker: 'A private retreat · 25 minutes from Prishtina',
     heading: { lead: 'A slower', emphasis: 'kind of stay.' },
     intro: ['Pool days. Unhurried evenings.', 'A little world of your own.'],
@@ -423,6 +424,7 @@ const sq: Dictionary = {
     social: 'Rrjetet sociale',
   },
   hero: {
+    line: 'Pishinë, xhakuzi dhe saunë për deri në 10 veta, rreth 25 minuta nga Prishtina.',
     kicker: 'Një strehë private · 25 minuta nga Prishtina',
     heading: { lead: 'Një ritëm', emphasis: 'më i qetë.' },
     intro: [
