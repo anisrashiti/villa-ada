@@ -474,6 +474,12 @@ html.has-sky .site-footer {
 .stay-field select:hover {
   border-color: var(--ink);
 }
+/* Focus also rests on the calendar button inside the field, where the input
+   itself no longer counts as focused, so the ring follows the wrapper. */
+.stay-field:focus-within :is(input, select) {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
 .stay-field [aria-invalid='true'] {
   border-color: var(--accent);
   border-width: 2px;
@@ -1791,6 +1797,18 @@ html[data-phase='night'] .header-clock [data-for='night'] {
   }
   .night-grid {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+  }
+  /* The glow opens the chapter; the dates follow straight after. */
+  .night-photo {
+    order: -1;
+    margin-inline: calc(var(--gutter) * -1);
+  }
+  .night-photo .photo-frame {
+    aspect-ratio: 5 / 4;
+  }
+  .night-photo figcaption {
+    padding-inline: var(--gutter);
   }
   /* A square map leaves room for both ends of the road. */
   .destination-map {

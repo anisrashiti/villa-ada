@@ -22,7 +22,8 @@ export function HeroFilm({
       <PropertyImage
         src="/images/film-still.jpeg"
         alt={alt}
-        sizes="(max-width: 899px) 100vw, 54vw"
+        // Phones get a lighter frame: the film covers it within a moment.
+        sizes="(max-width: 899px) 66vw, 54vw"
         priority
       />
       <video

@@ -20,13 +20,15 @@ for (const file of files) {
   } = await sharp(`${directory}/${file}`).metadata();
   sizes[`/images/${file}`] =
     orientation >= 5 ? [height, width] : [width, height];
+  // Frames from the films carry video noise that costs bytes and shows nothing.
+  const quality = /^(film|aerial|place)-/.test(file) ? 64 : 80;
   for (const target of [480, 960, 1200, 1600]) {
     const output = `${directory}/optimized/${file.replace('.jpeg', '')}-${target}.webp`;
     const result = await sharp(`${directory}/${file}`)
       .rotate()
       // Frames taken from video are 1080px wide; never enlarge them.
       .resize({ width: target, withoutEnlargement: true })
-      .webp({ quality: 80, effort: 5 })
+      .webp({ quality, effort: 5 })
       .toFile(output);
     if (target === 1600) optimizedBytes += result.size;
   }
