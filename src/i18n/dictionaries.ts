@@ -3,32 +3,17 @@ export type Locale = 'en' | 'sq';
 const en = {
   editorial: {
     home: 'Home',
-    stay: 'The stay',
     experience: 'The experience',
-    location: 'Find us',
-    escape: 'A private escape',
-    near: 'close to Prishtina.',
-    distance: 'Approx. 25 min from Prishtina',
-    explore: 'Explore the villa',
-    reserve: 'Plan your stay',
     film: 'A glimpse of Villa Ada',
     pause: 'Pause film',
     play: 'Play film',
-    stayLead: 'Your people.',
-    stayEmphasis: 'Your own place.',
-    stayIntro:
-      'A whole villa to share. A private pool, hot tub, sauna and garden to make the days your own.',
-    stats: ['Guests', 'Bedrooms', 'Beds', 'Bathroom'],
     details: 'All amenities',
     experienceLead: 'Days outside.',
     experienceEmphasis: 'Time together.',
     experienceIntro:
       'A swim. A slow afternoon. One more evening under the trees.',
-    finalLead: 'Close to the city.',
-    finalEmphasis: 'Away from the everyday.',
     journey: 'Approx. 25 minutes by car',
     directions: 'Get directions',
-    contact: 'Contact Villa Ada',
   },
   metadata: {
     title: 'Villa Ada | Private Villa 25 Minutes from Prishtina',
@@ -73,8 +58,6 @@ const en = {
     heading: { lead: 'A slower', emphasis: 'kind of stay.' },
     intro: ['Pool days. Unhurried evenings.', 'A little world of your own.'],
     discover: 'Discover Villa Ada',
-    highlights: ['Private pool', 'Hot tub', 'Sauna'],
-    capacity: 'Up to 10 guests',
     galleryLink: 'Take a look around',
   },
   introduction: {
@@ -112,44 +95,17 @@ const en = {
     ],
   },
   wellness: {
-    label: 'Pool & wellness',
-    heading: { lead: 'The art of', emphasis: 'doing very little.' },
-    intro: [
-      'A swim, a soak, the warmth of the sauna.',
-      'Find your own rhythm. It’s all yours.',
-    ],
-    cards: [
-      {
-        title: 'Take the day poolside.',
-        description: 'A private pool, loungers and a garden to call your own.',
-      },
-      { title: 'Soak it all in.', description: 'Your own private hot tub.' },
-      {
-        title: 'Stay a little warmer.',
-        description: 'Timber, warmth and a garden view.',
-      },
-    ],
-    note: 'Nowhere else to be.',
     link: 'Explore the spaces',
   },
   outdoors: {
-    label: 'Outdoor living',
-    heading: { lead: 'Outside,', emphasis: 'all day.' },
     paragraphs: [
       'Long afternoons become BBQ evenings. Settle into the covered lounge, gather around the table or find a quiet moment in the hammock.',
       'From the first dip to the last conversation, the garden brings everyone together.',
     ],
-    detail: 'Garden · Lounge · BBQ',
-    leadCaption: 'A little shade. A little more time.',
-    insetCaption: 'Good evenings start here.',
   },
   villa: {
-    label: 'Inside Villa Ada',
-    heading: { lead: 'Come in.', emphasis: 'Feel at home.' },
     description:
       'A fireplace, exposed brick and timber beams give the living room its warm, easy character. The fully equipped kitchen and dining area keep everyone connected between days outside.',
-    imageCaption: 'Timber beams, warm brick, room for everyone.',
-    features: ['Fireplace', 'Wi-Fi', 'Full kitchen'],
     sleepingTitle: 'Space for up to 10',
     sleeping: [
       { space: 'Bedroom one', guests: '4 guests' },
@@ -164,8 +120,6 @@ const en = {
   },
   gallery: {
     label: 'The photographs',
-    heading: { lead: 'Picture', emphasis: 'yourself here.' },
-    intro: ['From the pool to the fireside.', 'Explore every space.'],
     seeAll: 'See all {count} photographs',
     winterTaken: 'December',
     groups: {
@@ -176,9 +130,7 @@ const en = {
     },
     openPhotograph: 'Open photograph',
     of: 'of',
-    bottomNote: 'Every corner, a little more yours.',
     lightboxAria: 'Villa Ada photo gallery',
-    closerLook: 'A closer look',
     close: 'Close gallery',
     previous: 'Previous photograph',
     next: 'Next photograph',
@@ -230,9 +182,9 @@ const en = {
   },
   location: {
     mapLabel: 'Location',
+    showMap: 'Show the map',
     openInMaps: 'Open in Google Maps',
     mapTitle: 'Interactive map showing the Villa Ada location',
-    short: '25 minutes from Prishtina',
     byline: 'An easy drive. A different pace.',
     label: 'Near, yet away',
     heading: { lead: 'Less travelling.', emphasis: 'More being here.' },
@@ -241,6 +193,22 @@ const en = {
     origin: 'Prishtina',
     destination: 'Villa Ada',
     routeAria: '25 minutes by car from Prishtina to Villa Ada',
+  },
+  practical: {
+    title: 'Before you come',
+    askTitle: 'Ask us about',
+    topics: {
+      arrival: {
+        name: 'Check in and out',
+        asked: 'check in and check out times',
+      },
+      minimumStay: { name: 'Minimum stay', asked: 'the minimum stay' },
+      parking: { name: 'Parking', asked: 'parking' },
+      included: { name: 'Included', asked: 'what is included' },
+      pets: { name: 'Pets', asked: 'pets' },
+      events: { name: 'Celebrations', asked: 'celebrations and music' },
+      poolSeason: { name: 'Pool season', asked: 'the pool season' },
+    },
   },
   reviews: {
     label: 'Guest book',
@@ -337,9 +305,9 @@ const en = {
       'The living room after dark, with the lights on and snow outside the windows',
     livingCaption: 'December, with the holiday decorations up.',
     grillAlt: 'Brick grill with a worktop and sink under a timber roof',
-    nightFilm: 'A winter night at Villa Ada',
-    nightFilmCaption: 'The pool on a snowy night.',
-    contactShort: 'Contact',
+    nightAlt:
+      'The hot tub steaming under string lights, the sauna glowing beside it',
+    nightCaption: 'The hot tub and the sauna on a December night.',
     whatsappCta: 'Message us on WhatsApp',
     whatsappText: 'Hello Villa Ada, I have a question about the villa.',
     call: 'Call',
@@ -397,14 +365,6 @@ const en = {
     hero: 'Villa Ada private swimming pool surrounded by greenery and outdoor spaces',
     exterior:
       'Villa Ada pool, hot tub and private sauna set beneath mature trees',
-    hotTub: 'Bubbling private hot tub overlooking Villa Ada pool and garden',
-    sauna: 'Timber-lined private sauna with a garden-facing window',
-    poolside:
-      'Covered poolside lounge with natural timber and comfortable seating',
-    lounge: 'Spacious covered outdoor lounge beside Villa Ada',
-    grill: 'Brick outdoor BBQ and dining area under a timber canopy',
-    living:
-      'Large Villa Ada living room with fireplace, timber beams and garden views',
     bedroomFour: 'Bedroom one with sleeping space for four guests',
     kitchen: 'Fully equipped kitchen and indoor dining table',
     bathroom: 'Full bathroom with a glass walk-in shower',
@@ -453,31 +413,16 @@ export type Dictionary = DeepWiden<typeof en>;
 const sq: Dictionary = {
   editorial: {
     home: 'Ballina',
-    stay: 'Qëndrimi',
     experience: 'Përjetimi',
-    location: 'Na gjeni',
-    escape: 'Një arratisje private',
-    near: 'pranë Prishtinës.',
-    distance: 'Rreth 25 min nga Prishtina',
-    explore: 'Zbuloni vilën',
-    reserve: 'Planifikoni qëndrimin',
     film: 'Një vështrim në Villa Ada',
     pause: 'Ndaloni videon',
     play: 'Luani videon',
-    stayLead: 'Njerëzit tuaj.',
-    stayEmphasis: 'Hapësira juaj.',
-    stayIntro:
-      'Një vilë e tërë për ju. Pishinë private, saunë, xhakuzi dhe kopsht për t’i shijuar ditët siç dëshironi.',
-    stats: ['Mysafirë', 'Dhoma gjumi', 'Shtretër', 'Banjo'],
     details: 'Të gjitha komoditetet',
     experienceLead: 'Ditë jashtë.',
     experienceEmphasis: 'Kohë së bashku.',
     experienceIntro: 'Një not. Një pasdite e qetë. Edhe një mbrëmje nën pemë.',
-    finalLead: 'Pranë qytetit.',
-    finalEmphasis: 'Larg përditshmërisë.',
     journey: 'Rreth 25 minuta me makinë',
     directions: 'Shikoni udhëzimet',
-    contact: 'Kontaktoni Villa Ada',
   },
   metadata: {
     title: 'Villa Ada | Vilë private 25 minuta nga Prishtina',
@@ -525,8 +470,6 @@ const sq: Dictionary = {
       'Një botë e vogël vetëm për ju.',
     ],
     discover: 'Zbuloni Villa Ada',
-    highlights: ['Pishinë private', 'Xhakuzi', 'Sauna'],
-    capacity: 'Deri në 10 mysafirë',
     galleryLink: 'Shikoni përreth',
   },
   introduction: {
@@ -564,44 +507,17 @@ const sq: Dictionary = {
     ],
   },
   wellness: {
-    label: 'Pishina dhe relaksi',
-    heading: { lead: 'Arti i', emphasis: 'të bërit fare pak.' },
-    intro: [
-      'Një not, pak çlodhje në xhakuzi, ngrohtësia e saunës.',
-      'Gjeni ritmin tuaj. Gjithçka është vetëm për ju.',
-    ],
-    cards: [
-      {
-        title: 'Kalojeni ditën pranë pishinës.',
-        description: 'Pishinë private, shezlongë dhe një kopsht vetëm për ju.',
-      },
-      { title: 'Shijojeni çdo çast.', description: 'Xhakuzi juaj privat.' },
-      {
-        title: 'Qëndroni edhe pak në ngrohtësi.',
-        description: 'Dru, ngrohtësi dhe pamje nga kopshti.',
-      },
-    ],
-    note: 'Askund tjetër për të qenë.',
     link: 'Eksploroni hapësirat',
   },
   outdoors: {
-    label: 'Jeta jashtë',
-    heading: { lead: 'Jashtë,', emphasis: 'gjatë gjithë ditës.' },
     paragraphs: [
       'Pasditet e gjata kthehen në mbrëmje pranë skarës. Rehatohuni në sallonin e mbuluar, mblidhuni rreth tryezës ose gjeni një çast qetësie në hamak.',
       'Nga zhytja e parë deri te biseda e fundit, kopshti i bashkon të gjithë.',
     ],
-    detail: 'Kopsht · Sallon · Skarë',
-    leadCaption: 'Pak hije. Pak më shumë kohë.',
-    insetCaption: 'Mbrëmjet e bukura nisin këtu.',
   },
   villa: {
-    label: 'Brenda Villa Ada',
-    heading: { lead: 'Hyni brenda.', emphasis: 'Ndihuni si në shtëpi.' },
     description:
       'Oxhaku, tullat e ekspozuara dhe trarët prej druri i japin sallonit një atmosferë të ngrohtë e të çlirët. Kuzhina e pajisur plotësisht dhe hapësira e ushqimit i mbajnë të gjithë pranë mes ditëve të kaluara jashtë.',
-    imageCaption: 'Trarë druri, tulla të ngrohta, hapësirë për të gjithë.',
-    features: ['Oxhak', 'Wi-Fi', 'Kuzhinë e kompletuar'],
     sleepingTitle: 'Hapësirë për deri në 10 persona',
     sleeping: [
       { space: 'Dhoma e parë', guests: '4 mysafirë' },
@@ -616,8 +532,6 @@ const sq: Dictionary = {
   },
   gallery: {
     label: 'Fotografitë',
-    heading: { lead: 'Përfytyrojeni', emphasis: 'veten këtu.' },
-    intro: ['Nga pishina deri pranë oxhakut.', 'Eksploroni çdo hapësirë.'],
     seeAll: 'Shikoni të gjitha {count} fotografitë',
     winterTaken: 'Dhjetor',
     groups: {
@@ -628,9 +542,7 @@ const sq: Dictionary = {
     },
     openPhotograph: 'Hap fotografinë',
     of: 'nga',
-    bottomNote: 'Çdo kënd, pak më shumë i juaji.',
     lightboxAria: 'Galeria e fotografive të Villa Ada',
-    closerLook: 'Një vështrim nga afër',
     close: 'Mbyll galerinë',
     previous: 'Fotografia e mëparshme',
     next: 'Fotografia tjetër',
@@ -683,9 +595,9 @@ const sq: Dictionary = {
   },
   location: {
     mapLabel: 'Lokacioni',
+    showMap: 'Shfaqni hartën',
     openInMaps: 'Hape në Google Maps',
     mapTitle: 'Hartë interaktive që tregon lokacionin e Villa Ada',
-    short: '25 minuta nga Prishtina',
     byline: 'Një udhëtim i lehtë. Një ritëm tjetër.',
     label: 'Afër, por larg',
     heading: { lead: 'Më pak rrugë.', emphasis: 'Më shumë kohë këtu.' },
@@ -694,6 +606,22 @@ const sq: Dictionary = {
     origin: 'Prishtina',
     destination: 'Villa Ada',
     routeAria: '25 minuta me makinë nga Prishtina në Villa Ada',
+  },
+  practical: {
+    title: 'Para se të vini',
+    askTitle: 'Na pyesni për',
+    topics: {
+      arrival: {
+        name: 'Ardhja dhe largimi',
+        asked: 'orarin e ardhjes dhe të largimit',
+      },
+      minimumStay: { name: 'Qëndrimi minimal', asked: 'qëndrimin minimal' },
+      parking: { name: 'Parkimi', asked: 'parkimin' },
+      included: { name: 'Të përfshira', asked: 'çfarë përfshihet' },
+      pets: { name: 'Kafshët shtëpiake', asked: 'kafshët shtëpiake' },
+      events: { name: 'Festat', asked: 'festat dhe muzikën' },
+      poolSeason: { name: 'Sezoni i pishinës', asked: 'sezonin e pishinës' },
+    },
   },
   reviews: {
     label: 'Libri i mysafirëve',
@@ -788,9 +716,8 @@ const sq: Dictionary = {
     livingAlt: 'Salloni në mbrëmje, me dritat ndezur dhe borë jashtë dritareve',
     livingCaption: 'Në dhjetor, me zbukurimet e festave.',
     grillAlt: 'Skarë me tulla, me tavolinë pune dhe lavaman nën strehë druri',
-    nightFilm: 'Një natë dimri në Villa Ada',
-    nightFilmCaption: 'Pishina në një natë me borë.',
-    contactShort: 'Kontakt',
+    nightAlt: 'Xhakuzi me avull nën drita, me saunën e ndriçuar pranë',
+    nightCaption: 'Xhakuzi dhe sauna në një natë dhjetori.',
     whatsappCta: 'Na shkruani në WhatsApp',
     whatsappText: 'Përshëndetje Villa Ada, kam një pyetje për vilën.',
     call: 'Telefononi',
@@ -848,14 +775,6 @@ const sq: Dictionary = {
     hero: 'Pishina private e Villa Ada, e rrethuar me gjelbërim dhe hapësira të jashtme',
     exterior:
       'Pishina, xhakuzi dhe sauna private e Villa Ada nën hijen e pemëve të rritura',
-    hotTub: 'Xhakuzi privat me pamje nga pishina dhe kopshti i Villa Ada',
-    sauna: 'Sauna private e veshur me dru me dritare nga kopshti',
-    poolside:
-      'Sallon i mbuluar pranë pishinës me dru natyral dhe ulëse të rehatshme',
-    lounge: 'Sallon i bollshëm dhe i mbuluar jashtë Villa Ada',
-    grill: 'Skarë me tulla dhe hapësirë ushqimi nën strehën prej druri',
-    living:
-      'Salloni i madh i Villa Ada me oxhak, trarë druri dhe pamje nga kopshti',
     bedroomFour: 'Dhoma e parë me hapësirë fjetjeje për katër mysafirë',
     kitchen: 'Kuzhina e pajisur plotësisht dhe tryeza e ushqimit brenda',
     bathroom: 'Banjo e plotë me dush pa prag dhe ndarje xhami',

@@ -1280,37 +1280,108 @@ html[data-phase='night'] .header-clock [data-for='night'] {
   aspect-ratio: 1080 / 1180;
 }
 
+/* ---------- Guest reviews ---------- */
+.reviews-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 3rem clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.reviews-list blockquote {
+  margin: 0;
+  font: 400 var(--step-2) / 1.35 var(--serif);
+  font-variation-settings: var(--sturdy);
+  text-wrap: pretty;
+}
+.reviews-list figcaption {
+  margin-top: 1rem;
+  color: var(--soft);
+}
+
 /* ---------- 23:00 Night: find us ---------- */
 .chapter-night {
   padding-bottom: clamp(4rem, 8vw, 7rem);
 }
 .night-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(1rem, 2vw, 2rem);
-  row-gap: clamp(3rem, 6vw, 5rem);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(3.5rem, 7vw, 6rem) clamp(2rem, 6vw, 6rem);
 }
-.night-head {
-  grid-column: 1 / -1;
-}
-/* The night film answers the opening one from the other end of the day. */
-.night-film {
-  grid-column: 1 / 6;
-  grid-row: 2 / 4;
-}
-.night-film .photo-frame {
-  aspect-ratio: 4 / 5;
-}
-.night-film .film-toggle {
-  right: 0.75rem;
-  bottom: 0.75rem;
-}
-.night-route {
-  grid-column: 7 / 13;
-  grid-row: 2;
+.night-request {
   display: grid;
   gap: 1.5rem;
   align-content: start;
+}
+.night-photo .photo-frame {
+  aspect-ratio: 1;
+}
+.practical,
+.night-route {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+  justify-items: start;
+}
+.route,
+.destination-map {
+  width: 100%;
+}
+.practical h3 {
+  font: 400 var(--step-3) / 1.1 var(--serif);
+  font-variation-settings: var(--sturdy);
+}
+.practical dl > div {
+  display: grid;
+  gap: 0.15rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--hair);
+}
+.practical dt {
+  font-weight: 600;
+}
+.practical dd {
+  color: var(--soft);
+}
+.practical dd a {
+  display: flex;
+  width: fit-content;
+  color: var(--ink);
+}
+.amenities summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--hair);
+  text-underline-offset: 0.35em;
+}
+.amenities summary::-webkit-details-marker {
+  display: none;
+}
+.amenities summary svg {
+  transition: transform 0.3s var(--ease);
+}
+.amenities[open] summary svg {
+  transform: rotate(180deg);
+}
+.amenities-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 2rem;
+  padding-top: 1.5rem;
+  font-size: 0.9375rem;
+}
+.amenities-groups h4 {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+.amenities-groups li {
+  padding-block: 0.15rem;
+  color: var(--soft);
 }
 .route {
   display: flex;
@@ -1348,23 +1419,14 @@ html[data-phase='night'] .header-clock [data-for='night'] {
   color: var(--soft);
 }
 .destination-map {
+  aspect-ratio: 4 / 3;
   border: 1px solid var(--hair);
 }
 .destination-map iframe {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   border: 0;
-}
-.night-contact {
-  grid-column: 7 / 13;
-  grid-row: 3;
-  display: grid;
-  gap: 1.25rem;
-  align-content: start;
-}
-.night-contact h3 {
-  font: 400 var(--step-3) / 1.05 var(--serif);
 }
 .night-actions {
   display: flex;
@@ -1455,6 +1517,7 @@ html[data-phase='night'] .header-clock [data-for='night'] {
 }
 .footer-brand {
   display: grid;
+  justify-self: start;
   place-items: center;
   min-width: 2.75rem;
   min-height: 2.75rem;
@@ -1617,8 +1680,12 @@ html[data-phase='night'] .header-clock [data-for='night'] {
   .header-clock {
     justify-self: center;
   }
-  .night-film {
-    width: 78%;
+  .night-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* A square map leaves room for both ends of the road. */
+  .destination-map {
+    aspect-ratio: 1;
   }
   /* F18: the title already names the villa over the film. */
   html[data-phase='film'] .site-header .brand-name {
@@ -1661,13 +1728,6 @@ html[data-phase='night'] .header-clock [data-for='night'] {
     border: 1px solid rgb(235 230 218 / 0.3);
   }
 
-  /* The .chapter prefix outranks the desktop placements. */
-  .chapter .night-grid > * {
-    grid-column: 1 / -1;
-    grid-row: auto;
-    margin-top: 0;
-    padding-left: 0;
-  }
   .morning-grid {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -1,3 +1,34 @@
+import type { Locale } from '@/src/i18n/dictionaries';
+
+export const practicalTopics = [
+  'arrival',
+  'minimumStay',
+  'parking',
+  'included',
+  'pets',
+  'events',
+  'poolSeason',
+] as const;
+
+/**
+ * House facts, in both languages. Null means the owner has not confirmed it:
+ * the page then invites the question and never guesses an answer.
+ */
+type PracticalFacts = Record<
+  (typeof practicalTopics)[number],
+  Record<Locale, string> | null
+>;
+
+const practical: PracticalFacts = {
+  arrival: null,
+  minimumStay: null,
+  parking: { sq: 'Privat, brenda pronës.', en: 'Private, on the property.' },
+  included: null,
+  pets: null,
+  events: null,
+  poolSeason: null,
+};
+
 export const property = {
   name: 'Villa Ada',
   siteUrl: 'https://www.villaada.info',
@@ -8,17 +39,15 @@ export const property = {
     src: '/video/villa-ada-hero-720.mp4',
     wideSrc: '/video/villa-ada-hero-1080.mp4',
   },
-  nightFilm: {
-    src: '/video/villa-ada-night.mp4',
-    poster: '/video/villa-ada-night-poster.webp',
-  },
+  practical,
   location: {
     address: '',
     mapsUrl: 'https://maps.app.goo.gl/N1krcTrH2McjXhyw7',
     latitude: 42.8010278,
     longitude: 21.2371389,
+    // Zoom 10 keeps both the villa and Prishtina in view.
     embedUrl:
-      'https://www.google.com/maps?q=42.8010278,21.2371389&z=13&output=embed',
+      'https://www.google.com/maps?q=42.8010278,21.2371389&z=10&output=embed',
   },
   capacity: {
     guests: 10,
@@ -32,16 +61,6 @@ export const property = {
     phone: '+383 44 545 434',
     phoneHref: 'tel:+38344545434',
     whatsappUrl: 'https://wa.me/38344545434',
-  },
-  images: {
-    hero: '/images/hero-pool-01.jpeg',
-    exterior: '/images/exterior-pool-01.jpeg',
-    hotTub: '/images/hot-tub-01.jpeg',
-    sauna: '/images/sauna-01.jpeg',
-    poolside: '/images/outdoor-poolside-01.jpeg',
-    lounge: '/images/outdoor-lounge-01.jpeg',
-    grill: '/images/outdoor-grill-01.jpeg',
-    living: '/images/living-room-01.jpeg',
   },
   /** The edited selection on the page, in rows. Each must also be in the full set below. */
   album: [

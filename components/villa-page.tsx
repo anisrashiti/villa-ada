@@ -1,11 +1,13 @@
-import { ArrowUpRight, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, Phone } from 'lucide-react';
 import { FaFacebookF, FaInstagram, FaTiktok } from 'react-icons/fa6';
 import { BookingCta } from '@/components/booking-cta';
 import { DaySky } from '@/components/day-sky';
 import { Gallery } from '@/components/gallery';
 import { HeroFilm } from '@/components/hero-film';
-import { NightFilm } from '@/components/night-film';
+import { PracticalFacts } from '@/components/practical-facts';
 import { PropertyImage, photoSrcSet } from '@/components/property-image';
+import { ReviewsSection } from '@/components/reviews-section';
+import { RouteMap } from '@/components/route-map';
 import { SiteHeader } from '@/components/site-header';
 import { VillaFromAbove } from '@/components/villa-from-above';
 import {
@@ -14,7 +16,7 @@ import {
   StayRequestLink,
   StayRequestProvider,
 } from '@/components/stay-request';
-import { skySections, whatsappHref } from '@/src/config/chapters';
+import { skySections } from '@/src/config/chapters';
 import { property, socialLinks } from '@/src/config/property';
 import {
   dictionaries,
@@ -312,7 +314,9 @@ export function VillaPage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* 23:00 — find us, get in touch */}
+        <ReviewsSection copy={copy.reviews} />
+
+        {/* 23:00: the dates beside the glowing hot tub, then the practical side. */}
         <section
           id="location"
           className="chapter chapter-night"
@@ -320,71 +324,10 @@ export function VillaPage({ locale }: { locale: Locale }) {
           aria-labelledby="night-title"
         >
           <div className="shell night-grid">
-            <ChapterHead
-              copy={copy}
-              index={5}
-              id="night-title"
-              className="night-head"
-            />
-            <NightFilm
-              label={copy.day.nightFilm}
-              caption={copy.day.nightFilmCaption}
-              pause={e.pause}
-              play={e.play}
-            />
-            <div className="night-route">
-              <p className="route">
-                <span className="sr-only">{copy.location.routeAria}</span>
-                <span aria-hidden="true">{copy.location.origin}</span>
-                <span className="route-line" aria-hidden="true">
-                  <span>{e.journey}</span>
-                </span>
-                <span aria-hidden="true">Villa Ada</span>
-              </p>
-              {property.location.address && (
-                <p className="night-address">{property.location.address}</p>
-              )}
-              <div className="destination-map">
-                <iframe
-                  src={property.location.embedUrl}
-                  title={copy.location.mapTitle}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                />
-              </div>
-              <a
-                className="text-link"
-                href={property.location.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {copy.location.openInMaps}
-                <ArrowUpRight size={16} aria-hidden="true" />
-                <span className="sr-only">{copy.booking.opensNewTab}</span>
-              </a>
-            </div>
-            <div id="your-stay" className="night-contact">
-              <h3>{e.contact}</h3>
+            <div id="your-stay" className="night-request">
+              <ChapterHead copy={copy} index={5} id="night-title" />
               <StayRequestForm />
               <div className="night-actions">
-                <a
-                  className="text-link"
-                  href={whatsappHref(
-                    property.contact.whatsappUrl,
-                    copy.day.whatsappText,
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <MessageCircle
-                    size={20}
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
-                  {copy.day.whatsappCta}
-                  <span className="sr-only">{copy.booking.opensNewTab}</span>
-                </a>
                 <a className="night-phone" href={property.contact.phoneHref}>
                   <Phone size={18} strokeWidth={1.4} aria-hidden="true" />
                   <span className="contact-kind">{copy.day.call}</span>
@@ -400,13 +343,44 @@ export function VillaPage({ locale }: { locale: Locale }) {
                     {property.contact.email}
                   </a>
                 )}
+                <SocialLinks
+                  label={copy.contact.social}
+                  opensNewTab={copy.booking.opensNewTab}
+                />
               </div>
               <BookingCta copy={copy.booking} />
-              <SocialLinks
-                className="night-socials"
-                label={copy.contact.social}
-                opensNewTab={copy.booking.opensNewTab}
-              />
+            </div>
+            <Photo
+              className="night-photo"
+              src="/images/day-night-wellness.jpeg"
+              alt={copy.day.nightAlt}
+              caption={copy.day.nightCaption}
+              sizes="(max-width: 899px) 100vw, 46vw"
+            />
+            <PracticalFacts locale={locale} copy={copy} />
+            <div className="night-route">
+              <p className="route">
+                <span className="sr-only">{copy.location.routeAria}</span>
+                <span aria-hidden="true">{copy.location.origin}</span>
+                <span className="route-line" aria-hidden="true">
+                  <span>{e.journey}</span>
+                </span>
+                <span aria-hidden="true">Villa Ada</span>
+              </p>
+              {property.location.address && (
+                <p className="night-address">{property.location.address}</p>
+              )}
+              <RouteMap copy={copy.location} />
+              <a
+                className="text-link"
+                href={property.location.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {copy.location.openInMaps}
+                <ArrowUpRight size={16} aria-hidden="true" />
+                <span className="sr-only">{copy.booking.opensNewTab}</span>
+              </a>
             </div>
           </div>
         </section>

@@ -110,9 +110,7 @@ export function SiteHeader({
             locale={locale}
             label={copy.accessibility.languageSwitcher}
           />
-          <a className="header-stay" href="#your-stay">
-            {copy.day.contactShort}
-          </a>
+          <StayRequestLink className="header-stay" />
           <button
             ref={trigger}
             className="menu-button"
@@ -193,7 +191,16 @@ export function SiteHeader({
             label={copy.accessibility.languageSwitcher}
             onClick={close}
           />
-          <p>{copy.location.short}</p>
+          <a
+            className="text-link"
+            href="#gallery"
+            onClick={() => {
+              destination.current = 'gallery';
+              close();
+            }}
+          >
+            {copy.gallery.label}
+          </a>
         </div>
       </dialog>
     </>
