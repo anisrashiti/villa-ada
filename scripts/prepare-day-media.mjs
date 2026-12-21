@@ -87,7 +87,6 @@ const stills = [
   },
   { out: 'film-still', from: film, at: 0, crop: '1080:1920:0:0' },
   { out: 'aerial-plan', from: film, at: 4.4, crop: '1080:1450:0:110' },
-  { out: 'place-house', from: film, at: 4.4, crop: '720:540:140:120' },
   { out: 'place-sauna', from: film, at: 14.3, crop: '1080:810:0:560' },
   { out: 'place-hot-tub', from: film, at: 5.7, crop: '1080:810:0:240' },
   { out: 'place-pool', from: film, at: 1.6, crop: '1080:810:0:760' },

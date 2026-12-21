@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { chapterTargets } from '@/src/config/chapters';
+import { chapterTargets, skySections } from '@/src/config/chapters';
 import type { Dictionary } from '@/src/i18n/dictionaries';
 
 /** Clock hour of each chapter, used to place it on the rail in proportion to the real day. */
@@ -32,9 +32,14 @@ export function DaySky({ copy }: { copy: Dictionary['day'] }) {
     const sections = chapterTargets.map(({ id }) =>
       document.getElementById(id),
     );
+    const skies = skySections.map(({ id, phase }) => ({
+      phase,
+      section: document.getElementById(id),
+    }));
     root.classList.add('has-sky');
     let frame = 0;
     let current = -2;
+    let phase = '';
 
     const update = () => {
       frame = 0;
@@ -48,8 +53,22 @@ export function DaySky({ copy }: { copy: Dictionary['day'] }) {
       });
       if (index !== current) {
         current = index;
-        root.dataset.phase = index < 0 ? 'film' : chapterTargets[index].phase;
         setActive(index);
+      }
+      // The lowest section already past the middle of the screen gives its colour.
+      const middle = window.innerHeight * 0.5;
+      let lowest = -Infinity;
+      let next = 'film';
+      for (const sky of skies) {
+        const top = sky.section?.getBoundingClientRect().top ?? Infinity;
+        if (top <= middle && top > lowest) {
+          lowest = top;
+          next = sky.phase;
+        }
+      }
+      if (next !== phase) {
+        phase = next;
+        root.dataset.phase = phase;
       }
       let position = 0;
       if (index >= 0) {

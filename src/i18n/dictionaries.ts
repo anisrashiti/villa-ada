@@ -331,6 +331,49 @@ const en = {
     whatsappText: 'Hello Villa Ada, I have a question about the villa.',
     call: 'Call',
   },
+  aerial: {
+    choose: 'Tap a place to see it.',
+    planAlt:
+      'Villa Ada from the air at sunset: the house above, the pool below, the sauna and hot tub on the left',
+    places: {
+      pool: {
+        pin: 'Pool',
+        name: 'The pool',
+        text: 'Private, with sun loungers along one side.',
+        alt: 'The pool at sunset, with the hammock and the hot tub behind it',
+      },
+      hotTub: {
+        pin: 'Hot tub',
+        name: 'The hot tub',
+        text: 'Beside the sauna, looking out over the hammock and the garden.',
+        alt: 'View from the bubbling hot tub toward the hammock and the lounge',
+      },
+      sauna: {
+        pin: 'Sauna',
+        name: 'The sauna',
+        text: 'Lined with timber, with a window onto the garden.',
+        alt: 'Inside the sauna: timber benches, hot stones and a window',
+      },
+      lounge: {
+        pin: 'Lounge',
+        name: 'The poolside lounge',
+        text: 'Covered seating, a few steps from the water.',
+        alt: 'Covered seating with the pool and the sun loungers in front',
+      },
+      grill: {
+        pin: 'Grill',
+        name: 'The grill',
+        text: 'Brick built, with a worktop, a sink and a table under the roof.',
+        alt: 'The brick grill beneath the spruces',
+      },
+      house: {
+        pin: 'House',
+        name: 'The house',
+        text: 'A living room with a fireplace, a full kitchen and two bedrooms.',
+        alt: 'Living room with the fireplace, the kitchen behind it',
+      },
+    },
+  },
   footer: {
     intro: ['Your own little escape.', 'Just outside Prishtina.'],
     backToTop: 'Back to the top',
@@ -727,6 +770,49 @@ const sq: Dictionary = {
     whatsappCta: 'Na shkruani në WhatsApp',
     whatsappText: 'Përshëndetje Villa Ada, kam një pyetje për vilën.',
     call: 'Telefononi',
+  },
+  aerial: {
+    choose: 'Prekni një vend për ta parë.',
+    planAlt:
+      'Villa Ada nga ajri në perëndim: shtëpia lart, pishina poshtë, sauna dhe xhakuzi majtas',
+    places: {
+      pool: {
+        pin: 'Pishina',
+        name: 'Pishina',
+        text: 'Private, me shezlongë në njërën anë.',
+        alt: 'Pishina në perëndim të diellit, me hamakun dhe xhakuzin prapa',
+      },
+      hotTub: {
+        pin: 'Xhakuzi',
+        name: 'Xhakuzi',
+        text: 'Pranë saunës, me pamje nga hamaku dhe kopshti.',
+        alt: 'Pamje nga xhakuzi drejt hamakut dhe sallonit të mbuluar',
+      },
+      sauna: {
+        pin: 'Sauna',
+        name: 'Sauna',
+        text: 'E veshur me dru, me dritare nga kopshti.',
+        alt: 'Brenda saunës: stola druri, gurë të nxehtë dhe dritare',
+      },
+      lounge: {
+        pin: 'Salloni',
+        name: 'Salloni pranë pishinës',
+        text: 'Ulëse të mbuluara, pak hapa nga uji.',
+        alt: 'Ulëse të mbuluara, me pishinën dhe shezlongët përballë',
+      },
+      grill: {
+        pin: 'Skara',
+        name: 'Skara',
+        text: 'Me tulla, tavolinë pune, lavaman dhe tryezë nën strehë.',
+        alt: 'Skara me tulla nën bredha',
+      },
+      house: {
+        pin: 'Shtëpia',
+        name: 'Shtëpia',
+        text: 'Sallon me oxhak, kuzhinë e pajisur plotësisht dhe dy dhoma gjumi.',
+        alt: 'Salloni me oxhak, me kuzhinën prapa',
+      },
+    },
   },
   footer: {
     intro: ['Streha juaj e vogël.', 'Vetëm pak jashtë Prishtinës.'],

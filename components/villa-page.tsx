@@ -7,13 +7,14 @@ import { HeroFilm } from '@/components/hero-film';
 import { NightFilm } from '@/components/night-film';
 import { PropertyImage, photoSrcSet } from '@/components/property-image';
 import { SiteHeader } from '@/components/site-header';
+import { VillaFromAbove } from '@/components/villa-from-above';
 import {
   ContactBar,
   StayRequestForm,
   StayRequestLink,
   StayRequestProvider,
 } from '@/components/stay-request';
-import { chapterTargets, whatsappHref } from '@/src/config/chapters';
+import { skySections, whatsappHref } from '@/src/config/chapters';
 import { property, socialLinks } from '@/src/config/property';
 import {
   dictionaries,
@@ -123,7 +124,7 @@ export function VillaPage({ locale }: { locale: Locale }) {
     alt: copy.images.gallery[index],
   }));
   const phaseOf = (id: string) =>
-    chapterTargets.find((chapter) => chapter.id === id)?.phase;
+    skySections.find((section) => section.id === id)?.phase;
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'LodgingBusiness',
@@ -255,28 +256,17 @@ export function VillaPage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* 19:30 — golden hour, every photograph */}
+        {/* 19:30: the villa from above. The last light falls where you tap. */}
         <section
-          id="gallery"
+          id="from-above"
           className="chapter chapter-golden"
-          data-phase={phaseOf('gallery')}
-          aria-labelledby="gallery-title"
+          data-phase={phaseOf('from-above')}
+          aria-labelledby="aerial-title"
         >
-          <div className="shell">
-            <div className="golden-head">
-              <ChapterHead copy={copy} index={3} id="gallery-title" />
-              <p className="lede">{copy.gallery.intro.join(' ')}</p>
-              <figure className="photo golden-still">
-                <div className="photo-frame">
-                  <PropertyImage
-                    src="/images/film-still.jpeg"
-                    alt={copy.day.filmCaption}
-                    sizes="25vw"
-                  />
-                </div>
-              </figure>
-            </div>
-            <Gallery images={gallery} copy={copy.gallery} />
+          <div className="shell golden-grid">
+            <ChapterHead copy={copy} index={3} id="aerial-title" />
+            <p className="aerial-prompt">{copy.aerial.choose}</p>
+            <VillaFromAbove copy={copy.aerial} />
           </div>
         </section>
 
@@ -310,6 +300,21 @@ export function VillaPage({ locale }: { locale: Locale }) {
                 sizes="(max-width: 899px) 92vw, 34vw"
               />
             ))}
+          </div>
+        </section>
+
+        {/* Between the evening and the night: the album. */}
+        <section
+          id="gallery"
+          className="chapter chapter-album"
+          data-phase={phaseOf('gallery')}
+          aria-labelledby="gallery-title"
+        >
+          <div className="shell">
+            <h2 id="gallery-title" className="chapter-title">
+              {copy.gallery.label}
+            </h2>
+            <Gallery images={gallery} copy={copy.gallery} />
           </div>
         </section>
 

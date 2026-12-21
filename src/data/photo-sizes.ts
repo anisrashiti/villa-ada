@@ -28,7 +28,6 @@ export const photoSizes: Record<string, readonly [number, number]> = {
   '/images/outdoor-poolside-01.jpeg': [1800, 2400],
   '/images/place-grill.jpeg': [1080, 810],
   '/images/place-hot-tub.jpeg': [1080, 810],
-  '/images/place-house.jpeg': [720, 540],
   '/images/place-lounge.jpeg': [1080, 810],
   '/images/place-pool.jpeg': [1080, 810],
   '/images/place-sauna.jpeg': [1080, 810],
