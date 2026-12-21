@@ -188,7 +188,7 @@ export function VillaPage({ locale }: { locale: Locale }) {
               className="morning-photo"
               src="/images/day-morning.jpeg"
               alt={copy.day.morningAlt}
-              sizes="(max-width: 899px) 92vw, 34vw"
+              sizes="(max-width: 699px) 92vw, 34vw"
             />
             <div className="sleeping">
               <h3>{copy.day.sleepsTitle}</h3>
@@ -250,7 +250,7 @@ export function VillaPage({ locale }: { locale: Locale }) {
               className="afternoon-grill"
               src="/images/day-afternoon-grill.jpeg"
               alt={copy.day.grillAlt}
-              sizes="(max-width: 899px) 60vw, 22vw"
+              sizes="(max-width: 699px) 60vw, 22vw"
             />
           </div>
         </section>
@@ -281,7 +281,7 @@ export function VillaPage({ locale }: { locale: Locale }) {
               src="/images/day-evening-fire.jpeg"
               alt={copy.day.fireAlt}
               className="evening-fire"
-              sizes="(max-width: 899px) 100vw, 50vw"
+              sizes="(max-width: 699px) 100vw, 50vw"
             />
             <ChapterHead copy={copy} index={4} id="inside-title" />
             <p className="evening-copy">{copy.villa.description}</p>
@@ -290,7 +290,7 @@ export function VillaPage({ locale }: { locale: Locale }) {
               src="/images/day-evening-living.jpeg"
               alt={copy.day.livingAlt}
               caption={copy.day.livingCaption}
-              sizes="(max-width: 899px) 92vw, 34vw"
+              sizes="(max-width: 699px) 92vw, 34vw"
             />
           </div>
         </section>
@@ -355,7 +355,7 @@ export function VillaPage({ locale }: { locale: Locale }) {
               src="/images/day-night-wellness.jpeg"
               alt={copy.day.nightAlt}
               caption={copy.day.nightCaption}
-              sizes="(max-width: 899px) 100vw, 46vw"
+              sizes="(max-width: 699px) 100vw, 46vw"
             />
             <PracticalFacts locale={locale} copy={copy} />
             <div className="night-route">

@@ -165,7 +165,7 @@ export function Gallery({
                     ordered[index],
                     index,
                     'page',
-                    '(max-width: 899px) 92vw, 50vw',
+                    '(max-width: 699px) 92vw, 50vw',
                   )}
                   {groupOf(src) === 'winter' && (
                     <figcaption>{copy.winterTaken}</figcaption>

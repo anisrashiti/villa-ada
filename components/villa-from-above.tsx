@@ -17,7 +17,7 @@ export function VillaFromAbove({ copy }: { copy: Dictionary['aerial'] }) {
         <PropertyImage
           src="/images/aerial-plan.jpeg"
           alt={copy.planAlt}
-          sizes="(max-width: 899px) 100vw, 46vw"
+          sizes="(max-width: 699px) 100vw, 46vw"
         />
         <div
           className="aerial-dusk"
@@ -54,7 +54,7 @@ export function VillaFromAbove({ copy }: { copy: Dictionary['aerial'] }) {
             key={chosen}
             src={place.photo}
             alt={alt}
-            sizes="(max-width: 899px) 92vw, 38vw"
+            sizes="(max-width: 699px) 92vw, 38vw"
           />
         </div>
       </div>
