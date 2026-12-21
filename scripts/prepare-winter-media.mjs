@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-// Cuts the winter footage into the night film and the winter stills.
+// Cuts the winter footage into the winter stills.
 // Usage: node scripts/prepare-winter-media.mjs <folder with the source clips>
 // Needs ffmpeg (set FFMPEG to its path when it is not on PATH). Safe to rerun:
 // every output is overwritten. Then run `node scripts/optimize-images.mjs`.
@@ -28,13 +28,6 @@ const stills = [
   { out: 'winter-garden-snow', clip: 'IMG_1047.MOV', at: 7.5 },
   { out: 'winter-lounge-snow', clip: 'IMG_1048.MOV', at: 14.8 },
 ];
-
-/**
- * The night film: the slow slide past the snowy pool, played there and back.
- * Cropped to 4:5 from the bottom: the top third of the shot is empty night sky.
- */
-const night = { clip: 'IMG_1145.MP4', start: 26.4, duration: 2.95 };
-const nightFrame = 'crop=iw:iw*5/4:0:ih-iw*5/4,scale=720:900:flags=lanczos';
 
 function run(args) {
   const result = spawnSync(ffmpeg, ['-v', 'error', '-y', ...args], {
@@ -72,57 +65,4 @@ for (const { out, clip, at } of stills) {
   ]);
 }
 
-const { clip, start, duration } = night;
-const prep = [hdr.has(clip) ? toneMap : null, nightFrame, 'setsar=1']
-  .filter(Boolean)
-  .join(',');
-run([
-  '-ss',
-  String(start),
-  '-t',
-  String(duration),
-  '-i',
-  input(clip),
-  '-filter_complex',
-  `[0:v]${prep},split[a][b];[b]reverse,trim=start_frame=1,setpts=PTS-STARTPTS[r];` +
-    `[a][r]concat=n=2:v=1:a=0,format=yuv420p[v]`,
-  '-map',
-  '[v]',
-  '-an',
-  '-c:v',
-  'libx264',
-  '-preset',
-  'slow',
-  '-crf',
-  '25',
-  '-profile:v',
-  'high',
-  '-pix_fmt',
-  'yuv420p',
-  '-color_primaries',
-  'bt709',
-  '-color_trc',
-  'bt709',
-  '-colorspace',
-  'bt709',
-  '-movflags',
-  '+faststart',
-  'public/video/villa-ada-night.mp4',
-]);
-run([
-  '-ss',
-  String(start),
-  '-i',
-  input(clip),
-  '-frames:v',
-  '1',
-  '-vf',
-  prep,
-  '-c:v',
-  'libwebp',
-  '-quality',
-  '80',
-  'public/video/villa-ada-night-poster.webp',
-]);
-
-console.log(`Wrote ${stills.length} stills, the night film and its poster.`);
+console.log(`Wrote ${stills.length} stills.`);
