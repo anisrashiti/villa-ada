@@ -307,12 +307,6 @@ html.has-sky .site-footer {
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
-.chapter-title > span {
-  display: block;
-}
-.chapter-title-turn {
-  padding-left: 1.1em;
-}
 .lede {
   font: 400 var(--step-2) / 1.32 var(--serif);
   font-variation-settings: var(--sturdy);
@@ -864,217 +858,101 @@ html[data-phase='night'] .header-clock [data-for='night'] {
   }
 }
 
-/* ---------- 08:00 Morning: the stay ---------- */
+/* ---------- 08:00 Morning: a quiet spread ---------- */
 .morning-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(1rem, 2vw, 2rem);
-  row-gap: clamp(2.5rem, 5vw, 4.5rem);
-}
-.morning-grid .chapter-head {
-  grid-column: 1 / 11;
-  grid-row: 1;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-rows: auto 1fr;
+  gap: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 6vw, 6rem);
 }
 .morning-photo {
-  grid-column: 7 / 13;
-  grid-row: 2 / 3;
-  align-self: start;
+  grid-column: 2;
+  grid-row: 1 / 3;
 }
 .morning-photo .photo-frame {
   aspect-ratio: 4 / 5;
 }
-.morning-copy {
-  grid-column: 1 / 6;
-  grid-row: 2;
-  display: grid;
-  gap: clamp(2.25rem, 4vw, 3.25rem);
-  align-content: start;
+.sleeping {
+  align-self: end;
 }
-.stay-figures {
-  display: grid;
-  grid-template-columns: repeat(4, auto);
-  justify-content: start;
-  gap: 1.75rem;
-  padding-block: 1.5rem;
-  border-block: 1px solid var(--hair);
-}
-.stay-figures div {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 0.35rem;
-}
-.stay-figures dd {
-  font: 400 clamp(2.4rem, 3.4vw, 3.25rem) / 0.9 var(--serif);
-  font-variant-numeric: lining-nums;
-}
-.stay-figures dd small {
-  font: 600 0.9375rem / 1 var(--sans);
-  margin-left: 0.15rem;
-}
-.stay-figures dt {
-  font-size: var(--step--1);
-  color: var(--soft);
-}
-.sleeping h3,
-.amenities-groups h3 {
+.sleeping h3 {
   font-size: var(--step--1);
   font-weight: 600;
   margin-bottom: 0.6rem;
 }
 .sleeping li {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
-  padding-block: 0.7rem;
-  border-bottom: 1px solid var(--hair);
+  align-items: baseline;
+  gap: 0 1rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--hair);
+  font: 400 var(--step-2) / 1.2 var(--serif);
+  font-variation-settings: var(--sturdy);
 }
 .sleeping-guests {
-  font-weight: 600;
+  font: 600 1.0625rem / 1.2 var(--sans);
 }
-.amenities summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  font-weight: 600;
-  list-style: none;
-  cursor: pointer;
-  text-decoration: underline;
-  text-decoration-color: var(--hair);
-  text-underline-offset: 0.35em;
-}
-.amenities summary::-webkit-details-marker {
-  display: none;
-}
-.amenities summary svg {
-  transition: transform 0.3s var(--ease);
-}
-.amenities[open] summary svg {
-  transform: rotate(180deg);
-}
-.amenities-groups {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem 2rem;
-  padding-top: 1.5rem;
-  font-size: 0.9375rem;
-}
-.amenities-groups li {
-  padding-block: 0.15rem;
+.sleeping p {
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--hair);
   color: var(--soft);
 }
 
-/* ---------- 11:00 Midday: pool & wellness ---------- */
-.midday-head {
+/* ---------- 11:00 Midday: one full screen of pool ---------- */
+.chapter-midday {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(1rem, 2vw, 2rem);
-  row-gap: 2rem;
+  padding-block: 0;
 }
-.midday-head .chapter-head {
-  grid-column: 1 / 9;
-}
-.midday-intro {
-  grid-column: 9 / 13;
-  align-self: end;
+.chapter-midday > * {
+  grid-area: 1 / 1;
 }
 .midday-pool {
-  margin-top: clamp(3rem, 6vw, 5.5rem);
-}
-.midday-pool img {
   width: 100%;
-  height: clamp(420px, 84vh, 880px);
+  height: 100svh;
   object-fit: cover;
+  object-position: 50% 0;
 }
-.midday-pool figcaption {
-  margin-top: 0.9rem;
-  font-size: var(--step--1);
-  color: var(--soft);
+.chapter-midday .chapter-head {
+  z-index: 1;
+  align-self: start;
+  padding: clamp(5.75rem, 12svh, 9rem) var(--gutter) 0;
 }
-.midday-pool figcaption strong,
-.midday-grid figcaption strong {
+/* In a wide window the sky is the top third of the picture, so the title is
+   sized by the window's height and stays clear of the roof below it. */
+@media (min-aspect-ratio: 1/1) {
+  .chapter-midday .chapter-mark {
+    margin-bottom: 1.6svh;
+  }
+  .chapter-midday .chapter-title {
+    max-width: 8em;
+    font-size: min(var(--step-4), 7.6svh);
+  }
+}
+.chapter-midday .chapter-mark span {
   color: var(--ink);
-  font-weight: 600;
-}
-.midday-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(1rem, 2vw, 2rem);
-  margin-top: clamp(4rem, 8vw, 7rem);
-}
-.midday-hot-tub {
-  grid-column: 1 / 8;
-  grid-row: 1;
-}
-.midday-sauna {
-  grid-column: 9 / 13;
-  grid-row: 1 / 3;
-  margin-top: clamp(5rem, 12vw, 11rem);
-}
-.midday-sauna .photo-frame {
-  aspect-ratio: 3 / 4;
-}
-.midday-coda {
-  grid-column: 2 / 8;
-  grid-row: 2;
-  align-self: end;
-  font: italic 400 var(--step-3) / 1.1 var(--serif);
-  margin-top: clamp(3rem, 6vw, 5rem);
 }
 
-/* ---------- 15:00 Afternoon: outdoor living ---------- */
+/* ---------- 15:00 Afternoon: a wide band of shade ---------- */
+.afternoon-panorama {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 21 / 10;
+  object-fit: cover;
+  margin-block: clamp(2rem, 4vw, 3.5rem);
+}
 .afternoon-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(1rem, 2vw, 2rem);
-  row-gap: clamp(2.5rem, 4vw, 3.5rem);
-}
-.afternoon-lead {
-  grid-column: 1 / 8;
-  grid-row: 1 / 3;
-}
-.afternoon-lead .photo-frame {
-  aspect-ratio: 5 / 6;
-}
-.afternoon-head {
-  grid-column: 8 / 13;
-  grid-row: 1;
-  padding-left: clamp(0rem, 2vw, 2rem);
-}
-.afternoon-copy {
-  grid-column: 8 / 13;
-  grid-row: 2;
-  align-self: start;
-  padding-left: clamp(0rem, 2vw, 2rem);
-  display: grid;
-  gap: 1.1rem;
-  max-width: 34rem;
-}
-.afternoon-places {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.6rem;
-  margin-top: 0.75rem;
-  font: italic 400 var(--step-1) / 1.3 var(--serif);
+  justify-content: space-between;
+  align-items: start;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
 }
-.afternoon-inset {
-  grid-column: 4 / 8;
-  grid-row: 3;
-  margin-top: clamp(-9rem, -10vw, -4rem);
-  position: relative;
-  z-index: 1;
+.afternoon-grill {
+  flex: 0 0 clamp(11rem, 22vw, 18rem);
 }
-.afternoon-inset .photo-frame {
-  aspect-ratio: 1;
-  outline: clamp(0.5rem, 1vw, 0.9rem) solid var(--sky);
-}
-.afternoon-poolside {
-  grid-column: 9 / 13;
-  grid-row: 3;
-  margin-top: clamp(2rem, 5vw, 5rem);
-}
-.afternoon-poolside .photo-frame {
-  aspect-ratio: 3 / 4;
+.afternoon-grill .photo-frame {
+  aspect-ratio: 4 / 5;
 }
 
 /* ---------- 19:30 Golden hour: the photographs ---------- */
@@ -1623,11 +1501,7 @@ html[data-phase='night'] .header-clock [data-for='night'] {
     border: 1px solid rgb(235 230 218 / 0.3);
   }
 
-  /* The .chapter prefix outranks desktop placements like .morning-grid .chapter-head. */
-  .chapter .morning-grid > *,
-  .chapter .midday-head > *,
-  .chapter .midday-grid > *,
-  .chapter .afternoon-grid > *,
+  /* The .chapter prefix outranks the desktop placements. */
   .chapter .golden-head > *,
   .chapter .evening-head > *,
   .chapter .night-grid > * {
@@ -1636,11 +1510,23 @@ html[data-phase='night'] .header-clock [data-for='night'] {
     margin-top: 0;
     padding-left: 0;
   }
-  .morning-photo .photo-frame {
+  .morning-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .morning-photo {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .afternoon-panorama {
     aspect-ratio: 4 / 3;
   }
-  .midday-pool img {
-    height: clamp(320px, 62svh, 560px);
+  .afternoon-grid {
+    flex-direction: column;
+  }
+  .afternoon-grill {
+    flex-basis: auto;
+    width: 60%;
+    align-self: end;
   }
   .gallery-masonry {
     columns: 2;
@@ -1656,39 +1542,11 @@ html[data-phase='night'] .header-clock [data-for='night'] {
   .chapter .evening-photos > .evening-photo-1 {
     grid-column: 1 / -1;
   }
-  .midday-grid {
-    row-gap: 2.5rem;
-  }
-  .midday-sauna {
-    width: 78%;
-    justify-self: end;
-  }
-  .afternoon-head {
-    order: -1;
-  }
-  .afternoon-lead .photo-frame {
-    aspect-ratio: 4 / 3;
-  }
-  .afternoon-inset {
-    width: 70%;
-  }
-  .afternoon-poolside {
-    width: 70%;
-    justify-self: end;
-    margin-top: -5rem !important;
-  }
 }
 
 @media (max-width: 560px) {
-  .stay-figures {
-    grid-template-columns: repeat(2, auto);
-    gap: 1.25rem 2.5rem;
-  }
   .amenities-groups {
     grid-template-columns: 1fr;
-  }
-  .chapter-title-turn {
-    padding-left: 0.6em;
   }
   .route {
     font-size: 1.25rem;

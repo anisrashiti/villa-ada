@@ -4,7 +4,7 @@ import { Menu, Phone, X } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { StayRequestLink } from '@/components/stay-request';
-import { chapterTargets, chapterTopics } from '@/src/config/chapters';
+import { chapterTargets } from '@/src/config/chapters';
 import { property } from '@/src/config/property';
 import {
   localePaths,
@@ -65,7 +65,6 @@ export function SiteHeader({
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const topics = chapterTopics(copy);
   /** Chapter chosen from the menu; focus moves to its heading once the menu closes. */
   const destination = useRef<string | null>(null);
 
@@ -172,7 +171,7 @@ export function SiteHeader({
                   }}
                 >
                   <time>{copy.day.chapters[index].time}</time>
-                  <span>{topics[index]}</span>
+                  <span>{copy.day.chapters[index].topic}</span>
                 </a>
               </li>
             ))}

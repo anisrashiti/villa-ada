@@ -1,11 +1,11 @@
-import { ArrowUpRight, ChevronDown, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, MessageCircle, Phone } from 'lucide-react';
 import { FaFacebookF, FaInstagram, FaTiktok } from 'react-icons/fa6';
 import { BookingCta } from '@/components/booking-cta';
 import { DaySky } from '@/components/day-sky';
 import { Gallery } from '@/components/gallery';
 import { HeroFilm } from '@/components/hero-film';
 import { NightFilm } from '@/components/night-film';
-import { PropertyImage } from '@/components/property-image';
+import { PropertyImage, photoSrcSet } from '@/components/property-image';
 import { SiteHeader } from '@/components/site-header';
 import {
   ContactBar,
@@ -13,11 +13,7 @@ import {
   StayRequestLink,
   StayRequestProvider,
 } from '@/components/stay-request';
-import {
-  chapterTargets,
-  chapterTopics,
-  whatsappHref,
-} from '@/src/config/chapters';
+import { chapterTargets, whatsappHref } from '@/src/config/chapters';
 import { property, socialLinks } from '@/src/config/property';
 import {
   dictionaries,
@@ -70,31 +66,29 @@ function SocialLinks({
   );
 }
 
-/** The hour and its name, opening each chapter of the day. */
-function ChapterMark({ copy, index }: { copy: Dictionary; index: number }) {
+/** The hour, its name and the chapter's title. */
+function ChapterHead({
+  copy,
+  index,
+  id,
+  className = '',
+}: {
+  copy: Dictionary;
+  index: number;
+  id: string;
+  className?: string;
+}) {
   const chapter = copy.day.chapters[index];
   return (
-    <p className="chapter-mark">
-      <time>{chapter.time}</time>
-      <span>{chapter.name}</span>
-    </p>
-  );
-}
-
-/** Two-sentence chapter title; the second sentence steps in rather than switching style. */
-function ChapterTitle({
-  id,
-  lead,
-  turn,
-}: {
-  id: string;
-  lead: string;
-  turn: string;
-}) {
-  return (
-    <h2 id={id} className="chapter-title">
-      <span>{lead}</span> <span className="chapter-title-turn">{turn}</span>
-    </h2>
+    <header className={`chapter-head ${className}`}>
+      <p className="chapter-mark">
+        <time>{chapter.time}</time>
+        <span>{chapter.name}</span>
+      </p>
+      <h2 id={id} className="chapter-title">
+        {chapter.title}
+      </h2>
+    </header>
   );
 }
 
@@ -130,7 +124,6 @@ export function VillaPage({ locale }: { locale: Locale }) {
   }));
   const phaseOf = (id: string) =>
     chapterTargets.find((chapter) => chapter.id === id)?.phase;
-  const [poolCard, hotTubCard, saunaCard] = copy.wellness.cards;
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'LodgingBusiness',
@@ -170,7 +163,7 @@ export function VillaPage({ locale }: { locale: Locale }) {
       </a>
       <div id="top" />
       <SiteHeader locale={locale} copy={copy} />
-      <DaySky copy={copy.day} topics={chapterTopics(copy)} />
+      <DaySky copy={copy.day} />
       <main id="main-content" tabIndex={-1}>
         {/* Prologue: the film, the name as one unit, one line and one action. */}
         <section className="hero" aria-labelledby="hero-title">
@@ -182,7 +175,7 @@ export function VillaPage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* 08:00 — the stay */}
+        {/* 08:00: a quiet spread. One window, and who sleeps where. */}
         <section
           id="the-villa"
           className="chapter chapter-morning"
@@ -190,174 +183,74 @@ export function VillaPage({ locale }: { locale: Locale }) {
           aria-labelledby="stay-title"
         >
           <div className="shell morning-grid">
-            <header className="chapter-head">
-              <ChapterMark copy={copy} index={0} />
-              <ChapterTitle
-                id="stay-title"
-                lead={e.stayLead}
-                turn={e.stayEmphasis}
-              />
-            </header>
+            <ChapterHead copy={copy} index={0} id="stay-title" />
             <Photo
               className="morning-photo"
-              src={property.images.living}
-              alt={copy.images.living}
-              caption={copy.villa.imageCaption}
-              sizes="(max-width: 800px) 92vw, 46vw"
+              src="/images/day-morning.jpeg"
+              alt={copy.day.morningAlt}
+              sizes="(max-width: 899px) 92vw, 34vw"
             />
-            <div className="morning-copy">
-              <p className="lede">{e.stayIntro}</p>
-              <dl className="stay-figures">
-                {[
-                  property.capacity.guests,
-                  property.capacity.bedrooms,
-                  property.capacity.beds,
-                  property.capacity.fullBathrooms,
-                ].map((value, index) => (
-                  <div key={e.stats[index]}>
-                    <dt>{e.stats[index]}</dt>
-                    <dd>
-                      {value}
-                      {index === 3 && property.capacity.additionalWCs > 0 && (
-                        <small> + WC</small>
-                      )}
-                    </dd>
-                  </div>
+            <div className="sleeping">
+              <h3>{copy.day.sleepsTitle}</h3>
+              <ul>
+                {copy.villa.sleeping.map((item) => (
+                  <li key={item.space}>
+                    <span>{item.space}</span>
+                    <span className="sleeping-guests">{item.guests}</span>
+                  </li>
                 ))}
-              </dl>
-              <div className="sleeping">
-                <h3>{copy.day.sleepsTitle}</h3>
-                <ul>
-                  {copy.villa.sleeping.map((item) => (
-                    <li key={item.space}>
-                      <span>{item.space}</span>
-                      <span className="sleeping-guests">{item.guests}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <details className="amenities">
-                <summary>
-                  {e.details}
-                  <ChevronDown size={18} strokeWidth={1.5} aria-hidden="true" />
-                </summary>
-                <div className="amenities-groups">
-                  {copy.amenities.groups.map((group) => (
-                    <div key={group.title}>
-                      <h3>{group.title}</h3>
-                      <ul>
-                        {group.items.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </details>
+              </ul>
+              <p>{copy.day.rooms}</p>
             </div>
           </div>
         </section>
 
-        {/* 11:00 — pool and wellness */}
+        {/* 11:00: one picture fills the screen, the title stands in its sky. */}
         <section
           id="wellness"
           className="chapter chapter-midday"
           data-phase={phaseOf('wellness')}
           aria-labelledby="wellness-title"
         >
-          <div className="shell midday-head">
-            <header className="chapter-head">
-              <ChapterMark copy={copy} index={1} />
-              <ChapterTitle
-                id="wellness-title"
-                lead={copy.wellness.heading.lead}
-                turn={copy.wellness.heading.emphasis}
-              />
-            </header>
-            <p className="lede midday-intro">{copy.wellness.intro.join(' ')}</p>
-          </div>
-          <figure className="midday-pool">
-            <PropertyImage
-              src={property.images.hero}
-              alt={copy.images.hero}
+          <picture>
+            <source
+              media="(max-aspect-ratio: 1/1)"
+              srcSet={photoSrcSet('/images/day-midday-tall.jpeg')}
               sizes="100vw"
             />
-            <figcaption className="shell">
-              <strong>{poolCard.title}</strong> {poolCard.description}
-            </figcaption>
-          </figure>
-          <div className="shell midday-grid">
-            <Photo
-              className="midday-hot-tub"
-              src={property.images.hotTub}
-              alt={copy.images.hotTub}
-              sizes="(max-width: 800px) 92vw, 40vw"
-              caption={
-                <>
-                  <strong>{hotTubCard.title}</strong> {hotTubCard.description}
-                </>
-              }
+            <PropertyImage
+              src="/images/day-midday-wide.jpeg"
+              alt={copy.day.poolAlt}
+              className="midday-pool"
+              sizes="100vw"
             />
-            <Photo
-              className="midday-sauna"
-              src={property.images.sauna}
-              alt={copy.images.sauna}
-              sizes="(max-width: 800px) 92vw, 34vw"
-              caption={
-                <>
-                  <strong>{saunaCard.title}</strong> {saunaCard.description}
-                </>
-              }
-            />
-            <p className="midday-coda">{copy.wellness.note}</p>
-          </div>
+          </picture>
+          <ChapterHead copy={copy} index={1} id="wellness-title" />
         </section>
 
-        {/* 15:00 — outdoor living */}
+        {/* 15:00: a wide band of shade, with the grill as a small detail. */}
         <section
           id="outdoors"
           className="chapter chapter-afternoon"
           data-phase={phaseOf('outdoors')}
           aria-labelledby="outdoors-title"
         >
+          <div className="shell">
+            <ChapterHead copy={copy} index={2} id="outdoors-title" />
+          </div>
+          <PropertyImage
+            src="/images/day-afternoon.jpeg"
+            alt={copy.day.loungeAlt}
+            className="afternoon-panorama"
+            sizes="100vw"
+          />
           <div className="shell afternoon-grid">
-            <header className="chapter-head afternoon-head">
-              <ChapterMark copy={copy} index={2} />
-              <ChapterTitle
-                id="outdoors-title"
-                lead={copy.outdoors.heading.lead}
-                turn={copy.outdoors.heading.emphasis}
-              />
-            </header>
+            <p className="lede">{copy.outdoors.paragraphs[0]}</p>
             <Photo
-              className="afternoon-lead"
-              src={property.images.lounge}
-              alt={copy.images.lounge}
-              caption={copy.outdoors.leadCaption}
-              sizes="(max-width: 800px) 92vw, 58vw"
-            />
-            <div className="afternoon-copy">
-              {copy.outdoors.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-              <ul className="afternoon-places">
-                {copy.outdoors.detail.split(' · ').map((place) => (
-                  <li key={place}>{place}</li>
-                ))}
-              </ul>
-            </div>
-            <Photo
-              className="afternoon-inset"
-              src={property.images.grill}
-              alt={copy.images.grill}
-              caption={copy.outdoors.insetCaption}
-              sizes="(max-width: 800px) 70vw, 28vw"
-            />
-            <Photo
-              className="afternoon-poolside"
-              src={property.images.poolside}
-              alt={copy.images.poolside}
-              sizes="(max-width: 800px) 92vw, 34vw"
+              className="afternoon-grill"
+              src="/images/day-afternoon-grill.jpeg"
+              alt={copy.day.grillAlt}
+              sizes="(max-width: 899px) 60vw, 22vw"
             />
           </div>
         </section>
@@ -371,14 +264,7 @@ export function VillaPage({ locale }: { locale: Locale }) {
         >
           <div className="shell">
             <div className="golden-head">
-              <header className="chapter-head">
-                <ChapterMark copy={copy} index={3} />
-                <ChapterTitle
-                  id="gallery-title"
-                  lead={copy.gallery.heading.lead}
-                  turn={copy.gallery.heading.emphasis}
-                />
-              </header>
+              <ChapterHead copy={copy} index={3} id="gallery-title" />
               <p className="lede">{copy.gallery.intro.join(' ')}</p>
               <figure className="photo golden-still">
                 <div className="photo-frame">
@@ -402,14 +288,7 @@ export function VillaPage({ locale }: { locale: Locale }) {
           aria-labelledby="inside-title"
         >
           <div className="shell evening-head">
-            <header className="chapter-head">
-              <ChapterMark copy={copy} index={4} />
-              <ChapterTitle
-                id="inside-title"
-                lead={copy.villa.heading.lead}
-                turn={copy.villa.heading.emphasis}
-              />
-            </header>
+            <ChapterHead copy={copy} index={4} id="inside-title" />
             <div className="evening-copy">
               <p>{copy.villa.description}</p>
               <ul className="evening-features">
@@ -442,14 +321,12 @@ export function VillaPage({ locale }: { locale: Locale }) {
           aria-labelledby="night-title"
         >
           <div className="shell night-grid">
-            <header className="chapter-head night-head">
-              <ChapterMark copy={copy} index={5} />
-              <ChapterTitle
-                id="night-title"
-                lead={e.finalLead}
-                turn={e.finalEmphasis}
-              />
-            </header>
+            <ChapterHead
+              copy={copy}
+              index={5}
+              id="night-title"
+              className="night-head"
+            />
             <NightFilm
               label={copy.day.nightFilm}
               caption={copy.day.nightFilmCaption}

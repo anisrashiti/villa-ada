@@ -3,7 +3,7 @@
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Dictionary } from '@/src/i18n/dictionaries';
-import { PropertyImage } from './property-image';
+import { PropertyImage, photoSrcSet } from './property-image';
 
 type GalleryImage = { src: string; alt: string };
 
@@ -78,12 +78,11 @@ export function Gallery({
   useEffect(() => {
     if (active === null || total < 2) return;
     for (const step of [1, -1]) {
-      const base = images[order[(active + step + total) % total]].src
-        .replace('/images/', '/images/optimized/')
-        .replace('.jpeg', '');
       const preload = new Image();
       preload.sizes = '90vw';
-      preload.srcset = `${base}-480.webp 480w, ${base}-960.webp 960w, ${base}-1200.webp 1200w, ${base}-1600.webp 1600w`;
+      preload.srcset = photoSrcSet(
+        images[order[(active + step + total) % total]].src,
+      );
     }
   }, [active, images, order, total]);
 

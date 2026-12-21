@@ -9,6 +9,17 @@ type PropertyImageProps = {
   priority?: boolean;
 };
 
+const widths = [480, 960, 1200, 1600];
+
+const optimized = (src: string) =>
+  src.replace('/images/', '/images/optimized/').replace('.jpeg', '');
+
+export function photoSrcSet(src: string) {
+  return widths
+    .map((width) => `${optimized(src)}-${width}.webp ${width}w`)
+    .join(', ');
+}
+
 export function PropertyImage({
   src,
   alt,
@@ -16,14 +27,11 @@ export function PropertyImage({
   className = 'cover-image',
   priority = false,
 }: PropertyImageProps) {
-  const base = src
-    .replace('/images/', '/images/optimized/')
-    .replace('.jpeg', '');
   const [width, height] = photoSizes[src] ?? [];
   return (
     <img
-      src={`${base}-1600.webp`}
-      srcSet={`${base}-480.webp 480w, ${base}-960.webp 960w, ${base}-1200.webp 1200w, ${base}-1600.webp 1600w`}
+      src={`${optimized(src)}-1600.webp`}
+      srcSet={photoSrcSet(src)}
       sizes={sizes}
       width={width}
       height={height}

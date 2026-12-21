@@ -21,13 +21,7 @@ function railStops(chapters: Dictionary['day']['chapters']) {
  * html[data-phase], which CSS turns into the page colours. Also renders the
  * day rail, whose sun travels through the day in step with the scroll.
  */
-export function DaySky({
-  copy,
-  topics,
-}: {
-  copy: Dictionary['day'];
-  topics: readonly string[];
-}) {
+export function DaySky({ copy }: { copy: Dictionary['day'] }) {
   const [active, setActive] = useState(-1);
   const sun = useRef<HTMLSpanElement>(null);
   const stops = railStops(copy.chapters);
@@ -104,7 +98,7 @@ export function DaySky({
               aria-current={active === index ? 'step' : undefined}
             >
               <time>{chapter.time}</time>
-              <span>{topics[index]}</span>
+              <span>{chapter.topic}</span>
             </a>
           </li>
         ))}
