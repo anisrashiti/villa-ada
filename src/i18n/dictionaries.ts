@@ -247,6 +247,32 @@ const en = {
     galleryLink: 'One more look around',
     location: 'Private villa · 25 minutes from Prishtina',
   },
+  request: {
+    open: 'Choose your dates',
+    title: 'When are you coming?',
+    close: 'Close',
+    arrival: 'Arrival',
+    departure: 'Departure',
+    guests: 'Guests',
+    guestsUnset: 'Not sure yet',
+    send: 'Send on WhatsApp',
+    terms:
+      'This is a request, not a booking. Your dates are held only once we confirm them.',
+    problems: {
+      arrival: 'Choose your arrival date.',
+      departure: 'Choose your departure date.',
+      past: 'The arrival date has passed. Choose a later one.',
+      order: 'Departure must be after arrival.',
+    },
+    message: {
+      dates:
+        'Hello Villa Ada! We would like to stay from {arrival} to {departure} ({nights}).',
+      guests: 'We are {guests}.',
+      close: 'Is the villa free on these dates?',
+      night: 'night',
+      nights: 'nights',
+    },
+  },
   day: {
     rail: 'A day at Villa Ada',
     current: 'Now showing',
@@ -260,13 +286,11 @@ const en = {
     ],
     filmCaption: 'Villa Ada from above, at sunset.',
     sleepsTitle: 'Who sleeps where',
-    nightNote: 'Call or message us to plan your dates.',
     nightFilm: 'A winter night at Villa Ada',
     nightFilmCaption: 'The pool on a snowy night.',
     contactShort: 'Contact',
     whatsappCta: 'Message us on WhatsApp',
-    whatsappText:
-      'Hello Villa Ada, we would like to stay from … to … for … guests.',
+    whatsappText: 'Hello Villa Ada, I have a question about the villa.',
     call: 'Call',
   },
   footer: {
@@ -582,6 +606,32 @@ const sq: Dictionary = {
     galleryLink: 'Edhe një shikim përreth',
     location: 'Vilë private · 25 minuta nga Prishtina',
   },
+  request: {
+    open: 'Zgjidhni datat',
+    title: 'Kur vini?',
+    close: 'Mbyll',
+    arrival: 'Ardhja',
+    departure: 'Largimi',
+    guests: 'Mysafirë',
+    guestsUnset: 'Nuk e dimë ende',
+    send: 'Dërgoni në WhatsApp',
+    terms:
+      'Kjo është kërkesë, jo rezervim. Datat janë tuajat vetëm pasi t’i konfirmojmë ne.',
+    problems: {
+      arrival: 'Zgjidhni datën e ardhjes.',
+      departure: 'Zgjidhni datën e largimit.',
+      past: 'Data e ardhjes ka kaluar. Zgjidhni një datë tjetër.',
+      order: 'Largimi duhet të jetë pas ardhjes.',
+    },
+    message: {
+      dates:
+        'Përshëndetje Villa Ada! Dëshirojmë të qëndrojmë nga {arrival} deri më {departure} ({nights}).',
+      guests: 'Jemi {guests} veta.',
+      close: 'A është vila e lirë në këto data?',
+      night: 'natë',
+      nights: 'netë',
+    },
+  },
   day: {
     rail: 'Një ditë në Villa Ada',
     current: 'Tani',
@@ -595,13 +645,11 @@ const sq: Dictionary = {
     ],
     filmCaption: 'Villa Ada nga lart, në perëndim të diellit.',
     sleepsTitle: 'Kush fle ku',
-    nightNote: 'Na telefononi ose na shkruani për të caktuar datat.',
     nightFilm: 'Një natë dimri në Villa Ada',
     nightFilmCaption: 'Pishina në një natë me borë.',
     contactShort: 'Kontakt',
     whatsappCta: 'Na shkruani në WhatsApp',
-    whatsappText:
-      'Përshëndetje Villa Ada, dëshirojmë të qëndrojmë nga … deri më … për … mysafirë.',
+    whatsappText: 'Përshëndetje Villa Ada, kam një pyetje për vilën.',
     call: 'Telefononi',
   },
   footer: {

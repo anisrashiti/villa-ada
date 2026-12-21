@@ -24,7 +24,7 @@ export function chapterTopics(copy: Dictionary) {
   ] as const;
 }
 
-/** WhatsApp link that opens with a short, fill-in-the-blanks enquiry. */
+/** WhatsApp link that opens with the message already written. */
 export function whatsappHref(base: string, text: string) {
   return `${base}?text=${encodeURIComponent(text)}`;
 }

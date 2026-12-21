@@ -1,13 +1,10 @@
 'use client';
 
-import { MessageCircle, Menu, Phone, X } from 'lucide-react';
+import { Menu, Phone, X } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import {
-  chapterTargets,
-  chapterTopics,
-  whatsappHref,
-} from '@/src/config/chapters';
+import { StayRequestLink } from '@/components/stay-request';
+import { chapterTargets, chapterTopics } from '@/src/config/chapters';
 import { property } from '@/src/config/property';
 import {
   localePaths,
@@ -182,19 +179,7 @@ export function SiteHeader({
           </ol>
         </nav>
         <div className="mobile-menu-contact">
-          <a
-            className="button"
-            href={whatsappHref(
-              property.contact.whatsappUrl,
-              copy.day.whatsappText,
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <MessageCircle size={18} strokeWidth={1.6} aria-hidden="true" />
-            {copy.contact.whatsapp}
-            <span className="sr-only">{copy.booking.opensNewTab}</span>
-          </a>
+          <StayRequestLink onOpen={close} />
           <a
             className="button button-outline"
             href={property.contact.phoneHref}

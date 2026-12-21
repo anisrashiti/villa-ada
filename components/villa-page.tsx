@@ -8,6 +8,12 @@ import { NightFilm } from '@/components/night-film';
 import { PropertyImage } from '@/components/property-image';
 import { SiteHeader } from '@/components/site-header';
 import {
+  ContactBar,
+  StayRequestForm,
+  StayRequestLink,
+  StayRequestProvider,
+} from '@/components/stay-request';
+import {
   chapterTargets,
   chapterTopics,
   whatsappHref,
@@ -158,7 +164,7 @@ export function VillaPage({ locale }: { locale: Locale }) {
   };
 
   return (
-    <>
+    <StayRequestProvider copy={copy.request}>
       <a className="skip-link" href="#main-content">
         {copy.accessibility.skipToContent}
       </a>
@@ -183,9 +189,7 @@ export function VillaPage({ locale }: { locale: Locale }) {
               {e.escape} {e.near}
             </p>
             <div className="hero-actions">
-              <a className="button" href="#your-stay">
-                {e.reserve}
-              </a>
+              <StayRequestLink />
               <a className="button-quiet" href="#the-villa">
                 {e.explore}
               </a>
@@ -513,10 +517,10 @@ export function VillaPage({ locale }: { locale: Locale }) {
             </div>
             <div id="your-stay" className="night-contact">
               <h3>{e.contact}</h3>
-              <p className="night-note">{copy.day.nightNote}</p>
+              <StayRequestForm />
               <div className="night-actions">
                 <a
-                  className="button button-large"
+                  className="text-link"
                   href={whatsappHref(
                     property.contact.whatsappUrl,
                     copy.day.whatsappText,
@@ -558,6 +562,7 @@ export function VillaPage({ locale }: { locale: Locale }) {
           </div>
         </section>
       </main>
+      <ContactBar call={copy.day.call} />
       <footer className="site-footer">
         <div className="shell footer-inner">
           <a
@@ -582,6 +587,6 @@ export function VillaPage({ locale }: { locale: Locale }) {
           __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
         }}
       />
-    </>
+    </StayRequestProvider>
   );
 }
